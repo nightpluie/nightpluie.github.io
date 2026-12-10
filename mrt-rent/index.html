@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NKHTWZK');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的薪水，租得起哪一站？｜ETtoday新聞雲</title>
+<meta name="description" content="拉動月薪，看雙北捷運哪幾站周邊的套房租得起；在公司站上車，看要坐多遠才租得起。">
+<link rel="canonical" href="https://features.ettoday.net/mrt-rent/">
+<meta property="og:title" content="你的薪水，租得起哪一站？｜ETtoday新聞雲">
+<meta property="og:description" content="拉動月薪，看雙北捷運哪幾站周邊的套房租得起；在公司站上車，看要坐多遠才租得起。">
+<meta property="og:url" content="https://features.ettoday.net/mrt-rent/">
+<meta property="og:image" content="https://features.ettoday.net/mrt-rent/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="ETtoday新聞雲">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="你的薪水，租得起哪一站？">
+<meta name="twitter:description" content="拉動月薪，看雙北捷運哪幾站周邊的套房租得起；在公司站上車，看要坐多遠才租得起。">
+<meta name="twitter:image" content="https://features.ettoday.net/mrt-rent/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#1f2a44; --paper:#f4ede0; --paper2:#ebe2d0; --amber:#ffc36b; --amber-deep:#e08a3c;
+  --night:#1b2236; --mist:#c9d3e6; --dim:#7f8db0;
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.intro{position:relative;height:420vh}
+.viewport{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1b2236}
+
+/* 封面 */
+.layer{position:absolute;inset:0;will-change:transform,opacity}
+.cover-scene,.cover-near{background-size:cover;background-position:center}
+.cover-scene{background-image:url(assets/cover_scene.webp)}
+.cover-near{background-image:url(assets/cover_near.webp)}
+.logo{position:absolute;left:clamp(20px,4.4vw,64px);top:clamp(28px,6vh,54px);z-index:30;width:clamp(140px,14vw,210px);height:auto}
+.logo-glow{position:absolute;left:clamp(-60px,-2vw,-20px);top:clamp(-30px,-2vh,-10px);width:clamp(300px,34vw,560px);height:clamp(130px,16vh,190px);z-index:29;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,246,228,.62),rgba(255,246,228,.32) 45%,rgba(255,246,228,0) 100%);transition:opacity .6s,transform .6s;transform-origin:30% 45%}
+.staged .logo-glow{opacity:.55;transform:scale(.62)}
+/* 公司共用 Logo 素材（400×42，Logo 在左邊 268px），不下載改檔 */
+.brand-logo{display:block;width:100%;aspect-ratio:268/42;background:url("https://events.ettoday.net/et-topic/images/bg_header.png") no-repeat left center;background-size:auto 100%}
+.cover-title{position:absolute;left:clamp(20px,5.4vw,90px);top:19vh;z-index:12;max-width:min(640px,86vw);will-change:transform,opacity}
+.cover-title h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(40px,6.2vw,92px);line-height:1.18;color:#f6efe2;letter-spacing:.02em;text-wrap:balance}
+.cover-title p{margin:18px 0 0;font-size:clamp(15px,1.35vw,19px);color:#e8e0d0;line-height:1.7}
+.scroll-hint{pointer-events:none;position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:12;font-size:13px;letter-spacing:.3em;color:#efe6d6;opacity:.85}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(#efe6d6,transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* 俯瞰舞台 */
+.stage{position:absolute;inset:0;opacity:0;touch-action:none;cursor:grab;pointer-events:none}
+.staged .stage{pointer-events:auto}
+.stage.dragging{cursor:grabbing}
+.world{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;will-change:transform}
+.world img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.world svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vignette{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 65% 55%,rgba(20,26,44,0) 45%,rgba(20,26,44,.55) 100%),
+  linear-gradient(90deg,rgba(18,23,40,.55),rgba(18,23,40,0) 38%)}
+.dots{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.staged .dots g.st{pointer-events:auto;cursor:pointer}
+.st .halo{pointer-events:none;fill:url(#halo);opacity:0;transition:opacity .5s ease}
+.st .core{fill:rgba(24,28,40,.72);stroke:#d8ccb4;stroke-width:1.3;transition:fill .4s,stroke .4s}
+.st .hit{fill:transparent}
+.st.lit .halo{opacity:1}
+.st.lit .core{fill:#ffd690;stroke:#fff3d6}
+.st.nodata .core{fill:#8d877b;stroke:none}
+.st.sel .core{stroke:#fff;stroke-width:2.4}
+.st .pop{transform-box:fill-box;transform-origin:center}
+.st.just .pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.7)}100%{transform:scale(1)}}
+.lbl{font-family:var(--sans);font-size:12px;font-weight:500;fill:#f5ecdb;paint-order:stroke;stroke:rgba(20,26,44,.85);stroke-width:3px;pointer-events:none;opacity:0;transition:opacity .3s}
+.lbl.on{opacity:1}
+.train{fill:#fff6dc;filter:drop-shadow(0 0 6px #ffd690)}
+
+/* 介面 */
+.ui{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.ui.on{opacity:1}
+/* 站卡只有打開時才接點擊：關掉後是透明的，留在原地會擋住底下的站（2026-12-10 使用者回報紅線點不到） */
+.ui.on .card,.ui.on .tools,.ui.on .ticket.on,.ui.on .helpbtn{pointer-events:auto}
+.ticket:not(.on),.ticket:not(.on) *{pointer-events:none!important}
+.headline{position:absolute;left:clamp(20px,4.4vw,64px);top:clamp(96px,15vh,140px);font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.6vw,54px);line-height:1.2;color:#f8f0e0;text-shadow:0 2px 24px rgba(10,14,28,.6)}
+.headline b{color:var(--amber);font-variant-numeric:tabular-nums;display:inline-block;min-width:1.2em;text-align:center}
+.headline small{display:block;margin-top:10px;font-family:var(--sans);font-weight:400;font-size:clamp(13px,1.05vw,15px);color:#d9d3c6;text-shadow:none}
+.card{position:absolute;left:clamp(20px,4.4vw,64px);top:clamp(250px,40vh,330px);width:340px;padding:22px 24px 20px;border-radius:18px;color:var(--ink);
+  background:linear-gradient(160deg,#f7f0e3,#efe5d2);box-shadow:0 18px 50px rgba(8,12,24,.45),inset 0 0 0 1px rgba(255,255,255,.5)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.card label{display:block;font-size:13px;color:#6b6457;letter-spacing:.08em}
+.salary{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}
+.salary input{width:100%;min-width:0;border:0;background:transparent;font-family:var(--serif);font-weight:800;font-size:46px;color:var(--ink);font-variant-numeric:tabular-nums;padding:0;outline:none}
+.salary span{font-size:14px;color:#6b6457;white-space:nowrap}
+input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--amber-deep) var(--fill,20%),#d3c9b6 var(--fill,20%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#d3c9b6}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--amber-deep)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--amber-deep);border:3px solid #fbf5ea;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--amber-deep);border:3px solid #fbf5ea}
+.range-ends{display:flex;justify-content:space-between;font-size:11px;color:#8a8273;margin-top:-2px}
+.pills{display:flex;gap:8px;margin-top:14px}
+.pills button{flex:1;border:1px solid #b9ad97;background:transparent;border-radius:999px;padding:7px 0;font-size:14px;color:#4c4639;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--amber-deep);border-color:var(--amber-deep);color:#fff8ec}
+.budget{margin:14px 0 0;font-size:13.5px;color:#5c5548}
+.budget b{font-family:var(--serif);font-size:17px;color:var(--ink)}
+
+.tools{position:absolute;right:clamp(16px,2.4vw,36px);bottom:clamp(16px,4vh,40px);display:flex;flex-direction:column;gap:8px}
+.tools button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(27,34,54,.7);backdrop-filter:blur(6px);color:#f2eadb;font-size:18px;cursor:pointer}
+.tools button.wide{width:auto;padding:0 14px;border-radius:20px;font-size:13px}
+.legend{position:absolute;right:calc(clamp(16px,2.4vw,36px) + 44px);top:clamp(28px,6vh,54px);display:flex;gap:16px;font-size:12.5px;color:#e6dece}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+
+.ticket{position:absolute;width:276px;padding:18px 20px 16px;color:var(--ink);background:linear-gradient(165deg,#fbf6ea,#f1e6d1);border-radius:6px;box-shadow:0 16px 40px rgba(8,12,24,.5);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .25s,transform .25s;pointer-events:none}
+.ticket.on{opacity:1;transform:none}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58px;width:16px;height:16px;border-radius:50%;background:#26304a}
+.ticket::before{left:-8px}.ticket::after{right:-8px}
+.ticket .top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#a0603a;border-bottom:1px dashed #c8b89c;padding-bottom:8px}
+.ticket h3{margin:10px 0 0;font-family:var(--serif);font-size:30px;line-height:1.2}
+.ticket .lines{font-size:12px;color:#7a7264;margin-top:2px}
+.ticket .rent{margin-top:12px;font-family:var(--serif);font-weight:800;font-size:30px;font-variant-numeric:tabular-nums}
+.ticket .rent small{font-family:var(--sans);font-weight:400;font-size:13px;color:#5c5548}
+.ticket .range{font-size:12.5px;color:#6b6457}
+.ticket dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0 0;padding-top:10px;border-top:1px solid #d8cbb2;font-size:13.5px}
+.ticket dt{color:#5c5548}.ticket dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.ticket dd.need{color:#b5562c}
+.ticket .sample{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:#7a7264}
+.ticket .warn{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:#e9d6b4;color:#8a4f22;font-size:11px}
+.ticket .verdict{margin-top:8px;font-size:13px;font-weight:700}
+.ticket .top{padding-right:30px}
+.ticket .close{position:absolute;right:4px;top:2px;min-width:36px;min-height:36px;border:0;background:none;font-size:18px;color:#8a8273;cursor:pointer}
+
+.tools .rankbtn{display:flex;align-items:center;gap:5px;justify-content:center}
+.tools .rankbtn svg{flex:none}
+.helpbtn{position:absolute;right:clamp(16px,2.4vw,36px);top:clamp(24px,5.4vh,50px);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(27,34,54,.72);backdrop-filter:blur(6px);color:#f2eadb;font:700 15px/1 var(--sans);cursor:pointer}
+.helpbtn:hover{background:rgba(27,34,54,.92)}
+.method-body ul{margin:14px 0 24px;padding:0 6px 0 1.3em;font-size:14px;line-height:1.85}
+.method-body li{margin-bottom:8px}
+/* 排行：桌機是右側抽屜（地圖留在左邊），手機是整頁 */
+.listpanel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:60;background:#f4ede0;color:var(--ink);display:flex;flex-direction:column;
+  box-shadow:-12px 0 40px rgba(8,10,20,.35);transform:translateX(105%);transition:transform .35s;pointer-events:none}
+.listpanel.on{transform:none;pointer-events:auto}
+.rk-head{padding:18px 20px 10px;border-bottom:1px solid #ddd2bd}
+.listpanel h2{font-family:var(--serif);margin:4px 0 8px;font-size:24px}
+.rk-sub{margin:0 0 10px;font-size:13px;color:#6b6457;line-height:1.6}
+.rk-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.rk-ctl button,.rk-ctl select{font:inherit;padding:6px 12px;border-radius:16px;border:1px solid #c8b89c;background:#fffaf0;color:var(--ink);cursor:pointer}
+.rk-ctl label{display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.rk-list{flex:1;overflow:auto;padding:0 12px 0 14px;overscroll-behavior:contain}
+.listpanel button.row{display:grid;grid-template-columns:34px auto 1fr auto;align-items:center;gap:8px;width:100%;padding:9px 4px;border:0;border-bottom:1px solid #e3d8c4;background:none;font-size:15px;text-align:left;cursor:pointer;color:var(--ink)}
+.listpanel button.row:hover{background:rgba(255,214,144,.18)}
+.listpanel .row .no{font-variant-numeric:tabular-nums;font-size:12px;color:#8a8273;text-align:right}
+.listpanel .row .ldots{display:flex;gap:3px}
+.listpanel .row .ldots i{width:8px;height:8px;border-radius:50%}
+.listpanel .row .n em{font-style:normal;font-size:11px;color:#a0603a;margin-left:6px;white-space:nowrap}
+.listpanel .row .r{font-variant-numeric:tabular-nums;color:#6b6457;text-align:right;font-size:13px;white-space:nowrap}
+.listpanel .row .r b{font-size:15px;color:var(--ink)}
+.listpanel .row .r small{display:block;font-size:11px;color:#8a8273}
+.listpanel .row.lit .n::before{content:"●";color:var(--amber-deep);margin-right:6px}
+.listpanel .row:not(.lit) .n::before{content:"○";color:#9aa3b6;margin-right:6px}
+.listpanel .row.none{color:#8a8273}
+.listpanel .row.none .n::before{content:"·";color:#c8b89c}
+.listpanel .empty{padding:24px 6px;color:#6b6457;font-size:14px}
+.rk-note{margin:0;padding:10px 20px 16px;font-size:12px;color:#8a8273;border-top:1px solid #ddd2bd}
+.listpanel .x{float:right;border:0;background:var(--ink);color:#fff;border-radius:20px;padding:6px 14px}
+
+.after{position:relative;z-index:2;padding:56px 24px 40px;background:#1b2236;color:#cfd6e6;font-size:15px;line-height:1.8}
+.footer{max-width:760px;margin:0 auto;text-align:center;font-size:13px;line-height:1.9;color:#9aa3b8}
+.footer a{color:#cfd6e6;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-brand{font-weight:700;font-size:14px}
+.footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+.footer-copy{margin-top:12px}
+.preview-banner{position:fixed;left:0;right:0;bottom:0;z-index:999;padding:6px;text-align:center;font-size:13px;font-weight:700;background:#b5562c;color:#fff}
+
+/* 手機 */
+@media (max-width:720px){
+  .headline{top:64px;left:16px;right:120px;font-size:25px}
+  .headline small{display:none}
+  .card{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+  .salary input{font-size:36px}
+  .pills{margin-top:8px}.pills button{padding:6px 0}
+  .budget{margin-top:8px;font-size:12.5px}
+  .tools{bottom:auto;top:104px;right:12px}
+  .tools button{width:36px;height:36px}
+  .legend{display:none}
+  .helpbtn{right:12px;top:52px;width:32px;height:32px}
+  /* 單指捲頁、雙指移動地圖（2026-12-10 使用者同意；原本單指只會拖地圖，頁面捲不下去） */
+  .stage{touch-action:pan-y}
+  .listpanel{width:100%;box-shadow:none;transform:translateY(100%)}
+  .listpanel.on{transform:none}
+  .ticket{left:0!important;right:0;width:auto;top:auto!important;bottom:0;border-radius:18px 18px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));z-index:5}
+  .ticket::before,.ticket::after{display:none}
+  .ticket h3{font-size:26px}.ticket .rent{font-size:26px;margin-top:6px}
+  .logo-glow{left:-70px;top:-40px;width:320px;height:130px}
+  .logo{width:140px;top:22px}
+  .cover-title{top:18vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .st.just .pop{animation:none}.scroll-hint::after{animation:none}
+}
+
+.pan-hint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:rgba(20,24,36,.82);color:#fbf3e3;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.pan-hint.on{opacity:1}
+
+/* 車廂舞台：容器維持車廂圖比例並蓋滿畫面，內部元素以百分比定位 */
+.car{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}
+.frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.scenery{position:absolute;overflow:hidden;background:#2a3350}
+.sl{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
+.sl.mid,.sl.near{background-position-y:bottom}
+.set{position:absolute;inset:0;transition:opacity .5s}
+.tunnel{position:absolute;inset:0;opacity:0;transition:opacity .45s;background:
+  radial-gradient(60% 80% at 50% 50%,rgba(60,70,100,.25),rgba(0,0,0,0)),#0d111c}
+.tunnel .lamps{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,220,160,0) 0,rgba(255,220,160,0) 220px,rgba(255,226,170,.85) 224px,rgba(255,220,160,0) 236px);mask:linear-gradient(transparent 22%,#000 24%,#000 27%,transparent 29%,transparent 70%,#000 72%,#000 74%,transparent 76%);-webkit-mask:linear-gradient(transparent 22%,#000 24%,#000 27%,transparent 29%,transparent 70%,#000 72%,#000 74%,transparent 76%)}
+.tunnel .wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px)}
+.tunnel .platform{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:url(assets/platform.webp) repeat-x;background-size:auto 100%}
+.carimg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.glass{position:absolute;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(255,255,255,.05) 70%,rgba(255,255,255,0))}
+
+/* 路線圖燈條 */
+.panel{position:absolute;border-radius:8px;background:linear-gradient(#232a36,#1a1f29);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.35);padding:10px 2.2% 6px;color:#e9e3d6}
+.panel .ttl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.panel .ttl i{width:12px;height:12px;border-radius:50%}
+.panel .ttl small{font-weight:400;letter-spacing:0;color:#aab0bd;margin-left:auto}
+.strip{position:relative;height:calc(100% - 22px)}
+.strip .rail{position:absolute;left:1.4%;right:1.4%;top:14px;height:3px;border-radius:3px;opacity:.8}
+.sd{position:absolute;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;border:0;background:none;padding:0}
+.sd b{width:14px;height:14px;border-radius:50%;background:#1a1f29;border:2px solid #8a8f9a;transition:background .3s,border-color .3s,box-shadow .3s}
+.sd span{margin-top:5px;writing-mode:vertical-rl;font-size:11.5px;line-height:1.05;letter-spacing:.02em;color:#c9c3b7;white-space:nowrap}
+.sd.lit b{background:#ffd690;border-color:#fff1d0;box-shadow:0 0 10px 3px rgba(255,190,90,.7)}
+.sd.lit span{color:#ffe2ad}
+.sd.nodata b{width:8px;height:8px;margin-top:3px;border:0;background:#6d6a64}
+.sd.here b{outline:2px solid #fff;outline-offset:3px}
+.sd.dest b{outline:2px dashed #ffd690;outline-offset:3px}
+.train-mark{position:absolute;top:2px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.0) 70%);pointer-events:none;transition:none}
+.branch{position:absolute;right:1.4%;bottom:2px;display:flex;align-items:center;gap:6px;font-size:11px;color:#aab0bd}
+.branch .sd{position:static;transform:none;flex-direction:row}
+.branch .sd span{writing-mode:horizontal-tb;margin:0 0 0 4px}
+
+
+/* 數字＋單位整段不拆行（使用者 2026-12-10：「元」不可單獨掉到下一行） */
+.nw{white-space:nowrap}
+/* ===== 結合版：覆寫與新增 ===== */
+
+/* 月薪卡：悠遊卡造型（比例 85.6:54），卡面右下角是老社區屋頂插畫 */
+.card{top:clamp(230px,38vh,320px);width:360px;aspect-ratio:85.6/54;padding:16px 22px 12px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(155deg,#fefcf7,#f2ede2);
+  box-shadow:0 18px 44px rgba(8,12,24,.45),0 2px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(0,0,0,.07) inset,0 0 0 1px rgba(255,255,255,.55) inset}
+.card::before{display:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(118deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.18) 100%)}
+.card .face{position:absolute;right:0;top:0;width:46%;height:var(--faceH,40%);pointer-events:none;opacity:.8;
+  background:url(assets/card_face.webp) right 62%/112% auto no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%),linear-gradient(#000 70%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 45%),linear-gradient(#000 70%,transparent 100%);mask-composite:intersect}
+.salary{justify-content:flex-start}
+.salary input{width:6.2ch;flex:none}
+.card .nfc{position:absolute;right:14px;top:12px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.card > *:not(.face):not(.nfc){position:relative}
+.card label{font-size:12px}
+.salary{margin:0 0 2px}
+.salary input{font-size:38px;line-height:1.15}
+.salary span{font-size:13px}
+.range-ends{font-size:10.5px;color:#6b6457}
+.salary span{color:#4c4639}
+.pills{margin-top:8px}
+.pills button{padding:4px 0;font-size:13px;background:rgba(254,252,247,.82)}
+.budget{margin-top:8px;font-size:12.5px}
+.budget b{font-size:15px}
+
+/* 地圖站卡多一顆「進站看看」 */
+.ticket .go{display:block;width:100%;margin-top:12px;padding:9px 0;border:0;border-radius:999px;background:var(--ink);color:#f7f0e3;font-size:14px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.ticket .go:hover{background:#2c3a5c}
+.ticket .go{line-height:1.45;padding:8px 0;font-weight:500;font-size:12.5px;letter-spacing:.04em}
+.ticket .go b{font-size:14.5px;font-weight:700}
+.ticket .go{padding:9px 14px}
+.ticket .go > span{display:block;opacity:.75}
+.ticket .go b{display:block;color:#ffd690}
+/* 車廂站卡：跟公司站比 */
+.save{margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:rgba(255,214,144,.22);font-size:13px;line-height:1.55;color:#4c5a7a}
+.save b{font-size:20px;color:#b5562c;font-family:var(--serif)}
+.save small{display:block;font-size:12px;color:#8a6a4a}
+.save.up{background:rgba(76,90,122,.1)}
+.save.up b{color:#4c5a7a}
+
+/* 模式切換：in-car 時隱藏地圖介面，月薪卡移到左下 */
+.incar .car{opacity:1;pointer-events:auto}
+.incar .stage{pointer-events:none!important}
+.incar .headline,.incar .legend,.incar .tools,.incar .helpbtn,.incar .map-ticket{opacity:0;pointer-events:none!important;transition:opacity .3s}
+/* 子元素自己開了 pointer-events，要一起關掉，否則透明的地圖提示會擋住車廂按鈕 */
+.incar .tools *,.incar .map-ticket *{pointer-events:none!important;visibility:hidden}
+.incar .card{top:auto;bottom:clamp(18px,4vh,40px)}
+/* 地圖→車廂轉場（2026-12-10 使用者：要更滑順）：地圖模糊變暗、介面先淡出；車廂從站點位置縮回並淡入 */
+/* 不用 filter:blur：全畫面模糊每格重算，實測轉場掉格最多；改用一層深色遮罩淡入（便宜的合成） */
+.stage::after{content:"";position:absolute;inset:0;background:#0c0f18;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.diving .stage::after{opacity:.5}
+.car{transform:scale(1.16);transform-origin:var(--ox,50%) var(--oy,50%);transition:opacity .65s ease,transform 1.05s cubic-bezier(.16,.84,.3,1);will-change:opacity,transform}
+.incar .car{transform:none}
+/* 轉場一開始就讓車廂以幾乎透明先畫一次：第一次繪製大圖的成本落在點擊當下，不在淡入中途卡一格 */
+.diving:not(.incar) .car{opacity:.01}
+.card{transition:opacity .3s ease}
+.diving .card,.diving .headline,.diving .legend,.diving .tools,.diving .helpbtn{opacity:0!important;transition:opacity .28s ease}
+
+/* 車廂標題 */
+/* 原本的柔光陰影（使用者偏好），多疊一層較緊的暗影，窗外偏白時也讀得到；不用硬描邊 */
+.car-headline{position:absolute;font-family:var(--serif);font-weight:800;color:#fbf3e3;text-shadow:0 2px 18px rgba(8,10,20,.6),0 1px 6px rgba(8,10,20,.45);line-height:1.25;pointer-events:none}
+.car-headline b{color:var(--amber)}
+.car-headline{transition:opacity .35s}
+.car-headline.moving{opacity:0}
+.car-headline .ln{display:block;white-space:nowrap;font-size:calc(1em * var(--fit, 1))}
+/* 窗外偏白（月台白牆、亮天空）時字會糊掉：字後面墊一層很淡、邊緣柔化的暗色光暈，字本身維持原本的柔光樣式 */
+.car-headline{isolation:isolate}
+.car-headline::before{content:"";position:absolute;inset:-28% -9% -30% -7%;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse at 45% 50%,rgba(14,18,30,.62) 0%,rgba(14,18,30,.42) 45%,rgba(14,18,30,0) 72%);filter:blur(8px)}
+.car-headline small{display:block;margin-top:4px;font-family:var(--sans);font-size:.5em;font-weight:700;letter-spacing:.06em}
+.nextbtn{padding:7px 14px;border:0;border-radius:999px;background:var(--amber,#e8a33d);color:#1f2a44;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.nextbtn:hover{filter:brightness(1.07)}
+.nolit{padding:6px 12px;border-radius:999px;background:rgba(244,241,234,.88);color:#4c5a7a;font-size:13px;font-weight:700}
+.commute{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(31,42,68,.25);font-size:14px;font-weight:700;color:#4c5a7a}
+.commute b{color:#b5562c}
+
+/* 月台轉乘指標 */
+.xfers{position:absolute;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .4s}
+.xfers.off{opacity:0;pointer-events:none}
+.xfer{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:0;border-radius:4px;background:#f4f1ea;color:#1f2a44;font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);border-bottom:4px solid var(--c)}
+.xfer i{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
+.xfer:hover{transform:translateY(-1px)}
+
+/* 路網圖：和路線燈條同一組顯示板，上下緣對齊，點了回到地圖 */
+.netmap{position:absolute;display:flex;flex-direction:column;gap:4px;padding:8px 10px 7px;border:0;border-radius:8px;cursor:pointer;color:#e9e3d6;text-align:left;
+  background:linear-gradient(#232a36,#1a1f29);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.35);transition:box-shadow .2s}
+.netmap .nm-t{font-size:13px;font-weight:700;letter-spacing:.1em}
+.netmap svg{flex:1;min-height:0;width:100%}
+.netmap svg path{stroke-opacity:.95}
+.netmap .nm-b{align-self:flex-end;font-size:11px;color:#ffd690;letter-spacing:.04em}
+.netmap:hover,.netmap:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,214,144,.7),0 0 0 2px rgba(255,214,144,.35),0 4px 14px rgba(0,0,0,.35);outline:none}
+
+/* 車廂站卡位置由 JS 設定 */
+.car-ticket{z-index:3}
+.car-ticket.on{pointer-events:auto}
+
+@media (max-width:720px){
+  .panel{padding:8px 6px}
+  .panel .ttl{font-size:11.5px;gap:6px}.panel .ttl small{display:none}
+  .strip{height:calc(100% - 20px)}
+  .strip .rail{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .sd{left:3px!important;top:auto;transform:translateY(-50%);flex-direction:row}
+  .sd b{width:11px;height:11px;border-width:2px}
+  .sd span{writing-mode:horizontal-tb;margin:0 0 0 6px;font-size:10.5px}
+  .train-mark{left:-4px!important;margin-left:0;margin-top:-13px}
+  .branch{position:static;flex-wrap:wrap;margin-top:4px}
+  .card{left:10px;right:10px;top:auto;bottom:10px;width:auto;border-radius:14px;padding:12px 16px 10px}
+  .salary input{font-size:32px}
+  .incar .card{bottom:10px;aspect-ratio:auto;padding:8px 16px 4px}
+  .incar .card label,.incar .card .range-ends,.incar .card .pills,.incar .card .budget,.incar .card .face,.incar .card .nfc{display:none}
+  .incar .salary input{font-size:24px}
+  .incar.tkopen .card{transform:translateY(calc(100% + 24px))}
+  .card{transition:transform .3s}
+  /* 手機：字在行李架與立柱上，墊一塊半透明深底（2026-12-10 使用者同意） */
+  .car-headline{color:#fbf3e3;text-shadow:none;padding:8px 12px;border-radius:12px;background:rgba(20,24,36,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .car-headline::before{display:none}
+  .car-headline b{color:var(--amber)}
+  .netmap{padding:6px 7px 5px;gap:2px}
+  .netmap .nm-t{font-size:11.5px;letter-spacing:.06em}
+  .netmap .nm-b{font-size:10px}
+  .xfer{font-size:12.5px;padding:4px 10px 4px 6px}
+  .xfer i{width:18px;height:18px;font-size:10px}
+  .nextbtn{font-size:12.5px;padding:5px 11px}
+  .car-ticket{left:0!important;right:0;width:auto;top:auto!important;bottom:0;border-radius:18px 18px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+}
+.car-ticket::before,.car-ticket::after{display:none}
+
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NKHTWZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<section class="intro" id="intro">
+  <div class="viewport" id="vp">
+    <div class="layer cover-scene" id="coverScene"></div>
+    <div class="logo-glow"></div>
+    <a class="logo" href="https://www.ettoday.net/" rel="noopener" aria-label="ETtoday新聞雲"><span class="brand-logo" role="img" aria-label="ETtoday新聞雲"></span></a>
+    <div class="cover-title" id="coverTitle">
+      <h1>你的薪水，<br>租得起哪一站？</h1>
+      <p>雙北捷運站周邊套房租金，換算住在那裡需要多少月薪</p>
+    </div>
+    <div class="layer cover-near" id="coverNear"></div>
+
+    <!-- 俯瞰地圖 -->
+    <div class="stage" id="stage">
+      <div class="world" id="world">
+        <img src="assets/basin.webp" alt="" draggable="false">
+        <svg viewBox="0 0 1600 900" id="lines" aria-hidden="true"></svg>
+      </div>
+      <div class="vignette"></div>
+      <svg class="dots" id="dots" aria-label="捷運站">
+        <defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd690" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb860" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient></defs>
+        <g id="dotLayer"></g><g id="lblLayer"></g>
+      </svg>
+    </div>
+
+    <!-- 車廂 -->
+    <div class="car" id="car" aria-hidden="true">
+      <div class="frame" id="frame">
+        <div class="scenery" id="scenery">
+          <div class="set" data-scene="city"><div class="sl far"></div><div class="sl mid"></div></div>
+          <div class="set" data-scene="city2"><div class="sl far"></div><div class="sl mid"></div></div>
+          <div class="set" data-scene="river"><div class="sl far"></div><div class="sl mid"></div></div>
+          <div class="set" data-scene="suburb"><div class="sl far"></div><div class="sl mid"></div></div>
+          <div class="sl near" id="near"></div>
+          <div class="tunnel" id="tunnel"><div class="wall"></div><div class="lamps"></div><div class="platform" id="platform"></div></div>
+        </div>
+        <img class="carimg" id="carimg" alt="">
+        <div class="glass" id="glass"></div>
+        <div class="panel" id="panel" aria-label="路線圖"></div>
+        <div class="car-headline" id="carHeadline"></div>
+        <div class="xfers" id="xfers" aria-label="轉乘"></div>
+        <button class="netmap" id="netmap" aria-label="路網圖，回到地圖"><span class="nm-t">路網圖</span><svg id="netmapSvg" viewBox="0 0 1600 900" aria-hidden="true"></svg><span class="nm-b">回到地圖 ↗</span></button>
+      </div>
+      <div class="ticket car-ticket" id="carTicket" role="dialog" aria-live="polite"></div>
+    </div>
+
+    <div class="ui" id="ui">
+      <div class="headline" id="headline">你點亮了 <b id="count">0</b> 站<small>月薪拖到哪裡，城市就亮到哪裡。點一站看租金。</small></div>
+      <div class="card" id="card">
+        <div class="face" aria-hidden="true"></div>
+        <svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5a8 8 0 0 1 0 11M12 4a12 12 0 0 1 0 16M16 1.8a15.5 15.5 0 0 1 0 20.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <label for="salaryInput">你的月薪</label>
+        <div class="salary"><input id="salaryInput" inputmode="numeric" value="45,000" aria-label="月薪"><span>元／月</span></div>
+        <input type="range" id="slider" min="20000" max="150000" step="1000" value="45000" aria-label="拖動月薪">
+        <div class="range-ends"><span>2 萬</span><span>15 萬</span></div>
+        <div class="pills" role="group" aria-label="房租占月薪比例">
+          <button data-r="25" aria-pressed="false">25%</button><button data-r="30" aria-pressed="true">30%</button><button data-r="third" aria-pressed="false">1/3</button>
+        </div>
+        <p class="budget">房租預算 <b id="budget">13,500</b> 元／月</p>
+      </div>
+      <div class="legend"><span><i style="background:#ffd690;box-shadow:0 0 8px #ffb860"></i>租得起</span><span><i style="background:rgba(24,28,40,.72);border:1.3px solid #d8ccb4"></i>超過預算</span><span><i style="background:#8d877b;width:6px;height:6px"></i>目前沒有資料</span></div>
+      <button class="helpbtn" id="helpBtn" aria-label="資料來源與計算方式" title="資料來源與計算方式">?</button>
+      <div class="tools"><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button class="wide" id="zall">看全圖</button><button class="wide rankbtn" id="listBtn" aria-label="租金排行" title="租金排行"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>排行</span></button></div>
+      <div class="ticket map-ticket" id="ticket" role="dialog" aria-live="polite"></div>
+      <div class="pan-hint" id="panHint" aria-hidden="true">用兩指移動地圖</div>
+    </div>
+    <div class="scroll-hint" id="hint">往下捲</div>
+  </div>
+</section>
+<section class="after" id="after">
+  <footer class="footer">
+    <p class="footer-brand"><a href="https://www.ettoday.net/" target="_blank" rel="noopener">《ETtoday新聞雲》專題中心</a></p>
+    <p class="footer-credit">設計、製作／唐鎮宇</p>
+    <p class="footer-credit">出版日期／2026 年 12 月 11 日</p>
+    <nav aria-label="刊尾連結">
+      <a href="https://www.facebook.com/ETtoday/" target="_blank" rel="noopener">粉絲團</a>
+      <a href="https://www.ettoday.net/member/clause_privacy.php" target="_blank" rel="noopener">隱私權政策</a>
+      <a href="https://www.ettoday.net/member/clause_copyright.php" target="_blank" rel="noopener">著作權聲明</a>
+      <a href="https://www.ettoday.net/member/clause_duty.php" target="_blank" rel="noopener">免責聲明</a>
+    </nav>
+    <p class="footer-copy">東森新媒體控股股份有限公司　版權所有<br>非經授權，不許轉載本網站內容<br>© ETtoday.net All Rights Reserved.</p>
+  </footer>
+</section>
+<div class="listpanel" id="listPanel" aria-hidden="true"></div>
+<div class="listpanel methodpanel" id="methodPanel" role="dialog" aria-label="資料來源與計算方式" aria-hidden="true">
+  <div class="rk-head"><button class="x" id="methodClose">關閉</button><h2>資料來源與計算方式</h2></div>
+  <div class="rk-list method-body">
+    <ul>
+      <li><b>租金</b>：內政部「不動產交易實價查詢服務網」租賃實價登錄，112 年 9 月至 115 年 8 月（36 個月）。最後更新：2026 年 12 月 9 日。</li>
+      <li><b>房型</b>：分租套房、獨立套房，以及 40 平方公尺以下的一房整戶。</li>
+      <li><b>歸站</b>：每筆租約歸給直線距離最近的捷運站，且須在 800 公尺內。</li>
+      <li><b>站的租金</b>：同一門牌的租約先取中位數，再取該站各門牌的中位數；「多數落在」是各門牌中位數的<span class="nw">第 1 到第 3 四分位</span>（中間一半）。</li>
+      <li><b>涵蓋</b>：雙北捷運與機場捷運到林口站，共 157 站；148 站有資料，9 站周邊沒有可計算的租約。不到 5 棟建物的站標示「樣本偏少」。</li>
+      <li><b>社宅包租代管</b>：納入計算。這類租約有承租資格限制，租金另有上限規定與政府補助，和一般租約不同；社宅比例高的站，中位數可能因此偏高或偏低。站卡列出各站的社宅比例。</li>
+      <li><b>申報範圍</b>：依法須申報實價登錄的是經仲介成交、或由包租業者轉租的租約（不動產經紀業管理條例第 24-1 條、租賃住宅市場發展及管理條例第 34 條）；房東自己出租不必申報，所以不是全部租屋市場。</li>
+      <li><b>需要的月薪</b>＝房租 ÷ 你選的比例（預設 30%）。</li>
+      <li><b>通勤時間</b>：臺北捷運相鄰站行駛與停靠時間、轉乘步行時間（臺北大眾捷運公司，政府資料開放平台）；機場捷運站間運行時間（桃園大眾捷運公司，普通車）；淡海輕軌、安坑輕軌、三鶯線列車運行時間（<span class="nw">新北大眾捷運公司官網</span>）。只算乘車、停靠與轉乘步行，不含等車。北捷與機場捷運、新北捷運之間，以及少數北捷站的轉乘沒有公布步行時間，不經過這些轉乘站來計算；若假設這些轉乘要走 11 分鐘（已公布轉乘中最久的板橋站）都還可能更快，就顯示「時間未公開」。</li>
+      <li><b>車窗外風景</b>是插畫，不是各站實景。</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* ===== 共用：資料、格式、月薪與比例 ===== */
+const DATA = {"meta":{"period":"112 年 9 月至 115 年 8 月","from":"2023-09","to":"2026-08","updated":"2026-12-09"},"taipei101":[0.84897,0.5629],"stations":[{"id":"A1","name":"台北車站","lines":"板南線／機場捷運／淡水信義線","refs":["A1","BL12","R10"],"median":17500.0,"q1":15000.0,"q3":25500.0,"n_bld":29,"n_raw":388,"social_share":0.216,"x":0.7482,"y":0.52015},{"id":"A2","name":"三重","lines":"中和新蘆線／機場捷運","refs":["A2","O15"],"median":18000.0,"q1":15000.0,"q3":24000.0,"n_bld":39,"n_raw":191,"social_share":0.602,"x":0.6843,"y":0.49607},{"id":"A3","name":"新北產業園區","lines":"機場捷運／環狀線","refs":["A3","Y20"],"median":18000.0,"q1":15750.0,"q3":22137.0,"n_bld":11,"n_raw":31,"social_share":0.968,"x":0.63565,"y":0.47753},{"id":"A4","name":"新莊副都心","lines":"機場捷運","refs":["A4"],"median":23200.0,"q1":19900.0,"q3":27000.0,"n_bld":17,"n_raw":62,"social_share":0.742,"x":0.60857,"y":0.48434},{"id":"A5","name":"泰山","lines":"機場捷運","refs":["A5"],"median":15000.0,"q1":12600.0,"q3":18000.0,"n_bld":25,"n_raw":79,"social_share":0.949,"x":0.59536,"y":0.50232},{"id":"A6","name":"泰山貴和","lines":"機場捷運","refs":["A6"],"median":8250.0,"q1":6000.0,"q3":11250.0,"n_bld":12,"n_raw":173,"social_share":0.965,"x":0.55826,"y":0.56494},{"id":"A7","name":"體育大學","lines":"機場捷運","refs":["A7"],"median":17800.0,"q1":15362.0,"q3":18375.0,"n_bld":18,"n_raw":163,"social_share":0.129,"x":0.48328,"y":0.54009},{"id":"A8","name":"長庚醫院","lines":"機場捷運","refs":["A8"],"median":13750.0,"q1":12000.0,"q3":16256.0,"n_bld":36,"n_raw":110,"social_share":0.436,"x":0.46062,"y":0.48114},{"id":"A9","name":"林口","lines":"機場捷運","refs":["A9"],"median":19600.0,"q1":16000.0,"q3":23500.0,"n_bld":41,"n_raw":108,"social_share":0.611,"x":0.44405,"y":0.4648},{"id":"BL01","name":"頂埔","lines":"板南線","refs":["BL01"],"median":12650.0,"q1":11000.0,"q3":15688.0,"n_bld":14,"n_raw":61,"social_share":0.951,"x":0.53311,"y":0.8328},{"id":"BL02","name":"永寧","lines":"板南線","refs":["BL02"],"median":13300.0,"q1":10500.0,"q3":14750.0,"n_bld":11,"n_raw":55,"social_share":0.545,"x":0.57339,"y":0.80395},{"id":"BL03","name":"土城","lines":"板南線","refs":["BL03"],"median":14000.0,"q1":12375.0,"q3":18100.0,"n_bld":20,"n_raw":75,"social_share":0.907,"x":0.59301,"y":0.77901},{"id":"BL04","name":"海山","lines":"板南線","refs":["BL04"],"median":14650.0,"q1":12000.0,"q3":18000.0,"n_bld":75,"n_raw":251,"social_share":0.661,"x":0.60476,"y":0.73248},{"id":"BL05","name":"亞東醫院","lines":"板南線","refs":["BL05"],"median":14100.0,"q1":11500.0,"q3":16275.0,"n_bld":31,"n_raw":218,"social_share":0.564,"x":0.6143,"y":0.68749},{"id":"BL06","name":"府中","lines":"板南線","refs":["BL06"],"median":16500.0,"q1":14000.0,"q3":18000.0,"n_bld":109,"n_raw":882,"social_share":0.48,"x":0.63049,"y":0.64754},{"id":"BL07","name":"板橋","lines":"板南線／環狀線","refs":["BL07","Y16"],"median":19500.0,"q1":16500.0,"q3":22000.0,"n_bld":57,"n_raw":205,"social_share":0.395,"x":0.64064,"y":0.62654},{"id":"BL08","name":"新埔","lines":"板南線","refs":["BL08"],"median":16750.0,"q1":13500.0,"q3":20000.0,"n_bld":29,"n_raw":245,"social_share":0.637,"x":0.65078,"y":0.59742},{"id":"BL09","name":"江子翠","lines":"板南線","refs":["BL09"],"median":18000.0,"q1":14900.0,"q3":22250.0,"n_bld":44,"n_raw":380,"social_share":0.508,"x":0.66049,"y":0.57444},{"id":"BL10","name":"龍山寺","lines":"板南線","refs":["BL10"],"median":14125.0,"q1":12000.0,"q3":18000.0,"n_bld":140,"n_raw":724,"social_share":0.496,"x":0.71568,"y":0.55868},{"id":"BL13","name":"善導寺","lines":"板南線","refs":["BL13"],"median":18000.0,"q1":15125.0,"q3":24250.0,"n_bld":43,"n_raw":307,"social_share":0.524,"x":0.76359,"y":0.5286},{"id":"BL14","name":"忠孝新生","lines":"中和新蘆線／板南線","refs":["BL14","O07"],"median":21000.0,"q1":17188.0,"q3":26125.0,"n_bld":28,"n_raw":129,"social_share":0.543,"x":0.78293,"y":0.53637},{"id":"BL16","name":"忠孝敦化","lines":"板南線","refs":["BL16"],"median":23000.0,"q1":17500.0,"q3":31488.0,"n_bld":40,"n_raw":159,"social_share":0.302,"x":0.81682,"y":0.53883},{"id":"BL17","name":"國父紀念館","lines":"板南線","refs":["BL17"],"median":21400.0,"q1":16675.0,"q3":28200.0,"n_bld":22,"n_raw":96,"social_share":0.146,"x":0.83292,"y":0.53936},{"id":"BL18","name":"市政府","lines":"板南線","refs":["BL18"],"median":21000.0,"q1":17800.0,"q3":25375.0,"n_bld":35,"n_raw":285,"social_share":0.218,"x":0.85065,"y":0.54004},{"id":"BL19","name":"永春","lines":"板南線","refs":["BL19"],"median":22000.0,"q1":18675.0,"q3":28000.0,"n_bld":47,"n_raw":134,"social_share":0.157,"x":0.87023,"y":0.54083},{"id":"BL20","name":"後山埤","lines":"板南線","refs":["BL20"],"median":17000.0,"q1":15650.0,"q3":20050.0,"n_bld":15,"n_raw":58,"social_share":0.724,"x":0.88261,"y":0.52867},{"id":"BL21","name":"昆陽","lines":"板南線","refs":["BL21"],"median":16650.0,"q1":13625.0,"q3":21475.0,"n_bld":26,"n_raw":118,"social_share":0.161,"x":0.90308,"y":0.51083},{"id":"BL22","name":"南港","lines":"板南線","refs":["BL22"],"median":18400.0,"q1":15450.0,"q3":23000.0,"n_bld":6,"n_raw":10,"social_share":0.8,"x":0.93033,"y":0.50592},{"id":"BL23","name":"南港展覽館","lines":"文湖線／板南線","refs":["BL23","BR24"],"median":17950.0,"q1":15275.0,"q3":23700.0,"n_bld":12,"n_raw":69,"social_share":0.174,"x":0.95,"y":0.49722},{"id":"BR01","name":"動物園","lines":"文湖線","refs":["BR01"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.89008,"y":0.68462},{"id":"BR02","name":"木柵","lines":"文湖線","refs":["BR02"],"median":17500.0,"q1":15000.0,"q3":19225.0,"n_bld":12,"n_raw":31,"social_share":0.935,"x":0.87651,"y":0.68487},{"id":"BR03","name":"萬芳社區","lines":"文湖線","refs":["BR03"],"median":16000.0,"q1":16000.0,"q3":20900.0,"n_bld":5,"n_raw":32,"social_share":0.25,"x":0.86544,"y":0.68357},{"id":"BR04","name":"萬芳醫院","lines":"文湖線","refs":["BR04"],"median":18000.0,"q1":13000.0,"q3":22000.0,"n_bld":25,"n_raw":85,"social_share":0.576,"x":0.8436,"y":0.68061},{"id":"BR05","name":"辛亥","lines":"文湖線","refs":["BR05"],"median":19900.0,"q1":16000.0,"q3":23000.0,"n_bld":25,"n_raw":57,"social_share":0.772,"x":0.83989,"y":0.65907},{"id":"BR06","name":"麟光","lines":"文湖線","refs":["BR06"],"median":17500.0,"q1":15000.0,"q3":19500.0,"n_bld":25,"n_raw":65,"social_share":0.246,"x":0.84091,"y":0.6143},{"id":"BR07","name":"六張犁","lines":"文湖線","refs":["BR07"],"median":19000.0,"q1":16000.0,"q3":23168.0,"n_bld":63,"n_raw":218,"social_share":0.307,"x":0.82766,"y":0.59623},{"id":"BR08","name":"科技大樓","lines":"文湖線","refs":["BR08"],"median":19500.0,"q1":16500.0,"q3":26000.0,"n_bld":37,"n_raw":159,"social_share":0.164,"x":0.80713,"y":0.58865},{"id":"BR09","name":"大安","lines":"文湖線／淡水信義線","refs":["BR09","R05"],"median":20000.0,"q1":13000.0,"q3":25000.0,"n_bld":61,"n_raw":296,"social_share":0.26,"x":0.80612,"y":0.56499},{"id":"BL15","name":"忠孝復興","lines":"文湖線／板南線","refs":["BL15","BR10"],"median":27500.0,"q1":19800.0,"q3":35500.0,"n_bld":61,"n_raw":178,"social_share":0.281,"x":0.80522,"y":0.53873},{"id":"BR11","name":"南京復興","lines":"文湖線／松山新店線","refs":["BR11","G16"],"median":22500.0,"q1":17850.0,"q3":24500.0,"n_bld":86,"n_raw":340,"social_share":0.244,"x":0.80397,"y":0.5067},{"id":"BR12","name":"中山國中","lines":"文湖線","refs":["BR12"],"median":19400.0,"q1":15850.0,"q3":21850.0,"n_bld":40,"n_raw":222,"social_share":0.266,"x":0.80306,"y":0.47991},{"id":"BR13","name":"松山機場","lines":"文湖線","refs":["BR13"],"median":19700.0,"q1":19500.0,"q3":25975.0,"n_bld":6,"n_raw":15,"social_share":0.733,"x":0.81728,"y":0.47277},{"id":"BR14","name":"大直","lines":"文湖線","refs":["BR14"],"median":25000.0,"q1":22400.0,"q3":27500.0,"n_bld":3,"n_raw":5,"social_share":0.0,"x":0.80641,"y":0.42416},{"id":"BR15","name":"劍南路","lines":"文湖線","refs":["BR15"],"median":22300.0,"q1":19500.0,"q3":27337.0,"n_bld":19,"n_raw":170,"social_share":0.041,"x":0.82131,"y":0.41016},{"id":"BR16","name":"西湖","lines":"文湖線","refs":["BR16"],"median":16000.0,"q1":12250.0,"q3":21500.0,"n_bld":23,"n_raw":56,"social_share":0.214,"x":0.84412,"y":0.4176},{"id":"BR17","name":"港墘","lines":"文湖線","refs":["BR17"],"median":17800.0,"q1":14900.0,"q3":21485.0,"n_bld":27,"n_raw":76,"social_share":0.171,"x":0.8597,"y":0.42357},{"id":"BR18","name":"文德","lines":"文湖線","refs":["BR18"],"median":20600.0,"q1":17300.0,"q3":25950.0,"n_bld":28,"n_raw":70,"social_share":0.486,"x":0.8788,"y":0.42787},{"id":"BR19","name":"內湖","lines":"文湖線","refs":["BR19"],"median":18000.0,"q1":13875.0,"q3":21625.0,"n_bld":60,"n_raw":168,"social_share":0.47,"x":0.89522,"y":0.41394},{"id":"BR20","name":"大湖公園","lines":"文湖線","refs":["BR20"],"median":18300.0,"q1":16000.0,"q3":21000.0,"n_bld":17,"n_raw":43,"social_share":0.767,"x":0.91072,"y":0.4132},{"id":"BR21","name":"葫洲","lines":"文湖線","refs":["BR21"],"median":19000.0,"q1":14250.0,"q3":22315.0,"n_bld":14,"n_raw":31,"social_share":0.774,"x":0.92385,"y":0.44481},{"id":"BR22","name":"東湖","lines":"文湖線","refs":["BR22"],"median":16700.0,"q1":15250.0,"q3":19525.0,"n_bld":31,"n_raw":60,"social_share":0.517,"x":0.93385,"y":0.45999},{"id":"BR23","name":"南港軟體園區","lines":"文湖線","refs":["BR23"],"median":23374.0,"q1":21267.0,"q3":23950.0,"n_bld":6,"n_raw":21,"social_share":0.238,"x":0.94489,"y":0.48213},{"id":"G01","name":"新店","lines":"松山新店線","refs":["G01"],"median":19900.0,"q1":15000.0,"q3":21875.0,"n_bld":20,"n_raw":87,"social_share":0.483,"x":0.8064,"y":0.83963},{"id":"G02","name":"新店區公所","lines":"松山新店線","refs":["G02"],"median":17100.0,"q1":12375.0,"q3":19950.0,"n_bld":14,"n_raw":46,"social_share":0.5,"x":0.81317,"y":0.8019},{"id":"G03","name":"七張","lines":"松山新店線","refs":["G03"],"median":15000.0,"q1":12910.0,"q3":17676.0,"n_bld":30,"n_raw":156,"social_share":0.615,"x":0.81524,"y":0.77184},{"id":"G03A","name":"小碧潭","lines":"松山新店線","refs":["G03A"],"median":19250.0,"q1":15750.0,"q3":21162.0,"n_bld":12,"n_raw":325,"social_share":0.031,"x":0.78798,"y":0.78454},{"id":"G04","name":"大坪林","lines":"松山新店線／環狀線","refs":["G04","Y07"],"median":15589.0,"q1":12875.0,"q3":17475.0,"n_bld":44,"n_raw":205,"social_share":0.634,"x":0.81053,"y":0.74171},{"id":"G05","name":"景美","lines":"松山新店線","refs":["G05"],"median":17600.0,"q1":13500.0,"q3":19900.0,"n_bld":47,"n_raw":307,"social_share":0.759,"x":0.80723,"y":0.70404},{"id":"G06","name":"萬隆","lines":"松山新店線","refs":["G06"],"median":18000.0,"q1":15900.0,"q3":19262.0,"n_bld":18,"n_raw":45,"social_share":0.378,"x":0.80173,"y":0.67177},{"id":"G07","name":"公館","lines":"松山新店線","refs":["G07"],"median":19000.0,"q1":17050.0,"q3":23000.0,"n_bld":21,"n_raw":87,"social_share":0.241,"x":0.78961,"y":0.62629},{"id":"G08","name":"台電大樓","lines":"松山新店線","refs":["G08"],"median":18500.0,"q1":14562.0,"q3":20992.0,"n_bld":70,"n_raw":296,"social_share":0.409,"x":0.7765,"y":0.60723},{"id":"G11","name":"小南門","lines":"松山新店線","refs":["G11"],"median":15450.0,"q1":13975.0,"q3":19625.0,"n_bld":24,"n_raw":585,"social_share":0.031,"x":0.73865,"y":0.5567},{"id":"BL11","name":"西門","lines":"松山新店線／板南線","refs":["BL11","G12"],"median":16325.0,"q1":14000.0,"q3":20022.0,"n_bld":124,"n_raw":1516,"social_share":0.584,"x":0.73376,"y":0.53503},{"id":"G13","name":"北門","lines":"松山新店線","refs":["G13"],"median":17000.0,"q1":15000.0,"q3":22000.0,"n_bld":61,"n_raw":624,"social_share":0.614,"x":0.73685,"y":0.51419},{"id":"G17","name":"台北小巨蛋","lines":"松山新店線","refs":["G17"],"median":19400.0,"q1":16000.0,"q3":22625.0,"n_bld":32,"n_raw":860,"social_share":0.056,"x":0.81907,"y":0.50716},{"id":"G18","name":"南京三民","lines":"松山新店線","refs":["G18"],"median":19800.0,"q1":16500.0,"q3":23000.0,"n_bld":73,"n_raw":392,"social_share":0.242,"x":0.84474,"y":0.50795},{"id":"G19","name":"松山","lines":"松山新店線","refs":["G19"],"median":19900.0,"q1":16500.0,"q3":24000.0,"n_bld":37,"n_raw":279,"social_share":0.258,"x":0.87144,"y":0.51212},{"id":"K01","name":"雙城","lines":"安坑輕軌","refs":["K01"],"median":17592.0,"q1":16888.0,"q3":18296.0,"n_bld":2,"n_raw":2,"social_share":0.5,"x":0.69524,"y":0.88891},{"id":"K02","name":"玫瑰中國城","lines":"安坑輕軌","refs":["K02"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.70557,"y":0.86939},{"id":"K03","name":"台北小城","lines":"安坑輕軌","refs":["K03"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.71791,"y":0.85776},{"id":"K04","name":"耕莘安康院區","lines":"安坑輕軌","refs":["K04"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.73029,"y":0.8545},{"id":"K05","name":"景文科大","lines":"安坑輕軌","refs":["K05"],"median":15750.0,"q1":14250.0,"q3":16132.0,"n_bld":12,"n_raw":23,"social_share":0.87,"x":0.74355,"y":0.85001},{"id":"K06","name":"安康","lines":"安坑輕軌","refs":["K06"],"median":16450.0,"q1":13725.0,"q3":18838.0,"n_bld":6,"n_raw":14,"social_share":0.929,"x":0.75854,"y":0.81081},{"id":"K07","name":"陽光運動公園","lines":"安坑輕軌","refs":["K07"],"median":12000.0,"q1":11000.0,"q3":13500.0,"n_bld":3,"n_raw":15,"social_share":0.933,"x":0.76281,"y":0.78243},{"id":"K08","name":"新和國小","lines":"安坑輕軌","refs":["K08"],"median":12800.0,"q1":11000.0,"q3":14500.0,"n_bld":37,"n_raw":173,"social_share":0.786,"x":0.75975,"y":0.73939},{"id":"K09","name":"十四張","lines":"安坑輕軌／環狀線","refs":["K09","Y08"],"median":20450.0,"q1":19200.0,"q3":22715.0,"n_bld":14,"n_raw":32,"social_share":0.812,"x":0.77911,"y":0.73587},{"id":"LB02","name":"媽祖田","lines":"三鶯線","refs":["LB02"],"median":17500.0,"q1":14750.0,"q3":19000.0,"n_bld":8,"n_raw":33,"social_share":0.333,"x":0.51482,"y":0.85758},{"id":"LB03","name":"長壽山","lines":"三鶯線","refs":["LB03"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.48958,"y":0.89728},{"id":"LB04","name":"橫溪","lines":"三鶯線","refs":["LB04"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.45686,"y":0.92868},{"id":"LB05","name":"龍埔","lines":"三鶯線","refs":["LB05"],"median":14500.0,"q1":14062.0,"q3":14734.0,"n_bld":8,"n_raw":25,"social_share":1.0,"x":0.44428,"y":0.91686},{"id":"LB06","name":"三峽","lines":"三鶯線","refs":["LB06"],"median":10200.0,"q1":9500.0,"q3":14250.0,"n_bld":23,"n_raw":324,"social_share":0.762,"x":0.42344,"y":0.91925},{"id":"LB07","name":"臺北大學","lines":"三鶯線","refs":["LB07"],"median":12000.0,"q1":11050.0,"q3":13000.0,"n_bld":31,"n_raw":145,"social_share":0.855,"x":0.40196,"y":0.92071},{"id":"LB08","name":"鶯歌車站","lines":"三鶯線","refs":["LB08"],"median":13750.0,"q1":11375.0,"q3":14850.0,"n_bld":8,"n_raw":14,"social_share":0.714,"x":0.38455,"y":0.85973},{"id":"LB09","name":"陶瓷老街","lines":"三鶯線","refs":["LB09"],"median":10583.0,"q1":9450.0,"q3":12250.0,"n_bld":11,"n_raw":20,"social_share":0.7,"x":0.36745,"y":0.86242},{"id":"LB10","name":"國華","lines":"三鶯線","refs":["LB10"],"median":10325.0,"q1":8750.0,"q3":12500.0,"n_bld":8,"n_raw":19,"social_share":0.895,"x":0.35202,"y":0.8509},{"id":"LB11","name":"永吉公園","lines":"三鶯線","refs":["LB11"],"median":9000.0,"q1":8000.0,"q3":10000.0,"n_bld":2,"n_raw":10,"social_share":0.0,"x":0.3373,"y":0.82829},{"id":"LB12","name":"鶯桃福德","lines":"三鶯線","refs":["LB12"],"median":10125.0,"q1":7875.0,"q3":13500.0,"n_bld":14,"n_raw":61,"social_share":0.197,"x":0.33,"y":0.80453},{"id":"O01","name":"南勢角","lines":"中和新蘆線","refs":["O01"],"median":18350.0,"q1":14062.0,"q3":22053.0,"n_bld":68,"n_raw":284,"social_share":0.585,"x":0.73748,"y":0.71491},{"id":"O02","name":"景安","lines":"中和新蘆線／環狀線","refs":["O02","Y11"],"median":16950.0,"q1":14815.0,"q3":19375.0,"n_bld":71,"n_raw":359,"social_share":0.682,"x":0.72966,"y":0.70178},{"id":"O03","name":"永安市場","lines":"中和新蘆線","refs":["O03"],"median":16300.0,"q1":14000.0,"q3":20000.0,"n_bld":109,"n_raw":583,"social_share":0.432,"x":0.74109,"y":0.66995},{"id":"O04","name":"頂溪","lines":"中和新蘆線","refs":["O04"],"median":15150.0,"q1":13000.0,"q3":18950.0,"n_bld":118,"n_raw":601,"social_share":0.488,"x":0.75,"y":0.63081},{"id":"G09","name":"古亭","lines":"中和新蘆線／松山新店線","refs":["G09","O05"],"median":20500.0,"q1":17500.0,"q3":25000.0,"n_bld":77,"n_raw":314,"social_share":0.385,"x":0.76449,"y":0.58763},{"id":"O06","name":"東門","lines":"中和新蘆線／淡水信義線","refs":["O06","R07"],"median":21500.0,"q1":16100.0,"q3":27800.0,"n_bld":39,"n_raw":86,"social_share":0.279,"x":0.77667,"y":0.56333},{"id":"G15","name":"松江南京","lines":"中和新蘆線／松山新店線","refs":["G15","O08"],"median":17100.0,"q1":15000.0,"q3":21500.0,"n_bld":101,"n_raw":813,"social_share":0.299,"x":0.78209,"y":0.50615},{"id":"O09","name":"行天宮","lines":"中和新蘆線","refs":["O09"],"median":18500.0,"q1":16000.0,"q3":21411.0,"n_bld":51,"n_raw":375,"social_share":0.429,"x":0.78142,"y":0.48373},{"id":"O10","name":"中山國小","lines":"中和新蘆線","refs":["O10"],"median":18000.0,"q1":15000.0,"q3":21100.0,"n_bld":169,"n_raw":1678,"social_share":0.721,"x":0.7681,"y":0.47399},{"id":"O12","name":"大橋頭","lines":"中和新蘆線","refs":["O12"],"median":16250.0,"q1":14222.0,"q3":19500.0,"n_bld":80,"n_raw":839,"social_share":0.273,"x":0.74069,"y":0.47244},{"id":"O13","name":"台北橋","lines":"中和新蘆線","refs":["O13"],"median":16000.0,"q1":13350.0,"q3":20017.0,"n_bld":71,"n_raw":735,"social_share":0.212,"x":0.7168,"y":0.4725},{"id":"O14","name":"菜寮","lines":"中和新蘆線","refs":["O14"],"median":15500.0,"q1":13500.0,"q3":18875.0,"n_bld":98,"n_raw":544,"social_share":0.303,"x":0.7002,"y":0.48117},{"id":"O16","name":"先嗇宮","lines":"中和新蘆線","refs":["O16"],"median":19454.0,"q1":17375.0,"q3":19925.0,"n_bld":20,"n_raw":86,"social_share":0.465,"x":0.65912,"y":0.5234},{"id":"O17","name":"頭前庄","lines":"中和新蘆線／環狀線","refs":["O17","Y18"],"median":17000.0,"q1":11000.0,"q3":18000.0,"n_bld":9,"n_raw":26,"social_share":0.308,"x":0.6367,"y":0.54456},{"id":"O18","name":"新莊","lines":"中和新蘆線","refs":["O18"],"median":14962.0,"q1":12775.0,"q3":19125.0,"n_bld":32,"n_raw":159,"social_share":0.308,"x":0.62107,"y":0.55531},{"id":"O19","name":"輔大","lines":"中和新蘆線","refs":["O19"],"median":11500.0,"q1":10500.0,"q3":18375.0,"n_bld":11,"n_raw":135,"social_share":0.007,"x":0.58346,"y":0.56696},{"id":"O20","name":"丹鳳","lines":"中和新蘆線","refs":["O20"],"median":14900.0,"q1":13000.0,"q3":17900.0,"n_bld":35,"n_raw":336,"social_share":0.664,"x":0.55671,"y":0.57934},{"id":"O21","name":"迴龍","lines":"中和新蘆線","refs":["O21"],"median":19400.0,"q1":14050.0,"q3":22000.0,"n_bld":33,"n_raw":111,"social_share":0.712,"x":0.53277,"y":0.60204},{"id":"O50","name":"三重國小","lines":"中和新蘆線","refs":["O50"],"median":15000.0,"q1":12000.0,"q3":18650.0,"n_bld":125,"n_raw":578,"social_share":0.472,"x":0.71027,"y":0.45245},{"id":"O51","name":"三和國中","lines":"中和新蘆線","refs":["O51"],"median":16000.0,"q1":12250.0,"q3":19950.0,"n_bld":49,"n_raw":231,"social_share":0.268,"x":0.68906,"y":0.43283},{"id":"O52","name":"徐匯中學","lines":"中和新蘆線","refs":["O52"],"median":15000.0,"q1":12250.0,"q3":18000.0,"n_bld":43,"n_raw":223,"social_share":0.341,"x":0.67728,"y":0.42283},{"id":"O53","name":"三民高中","lines":"中和新蘆線","refs":["O53"],"median":17000.0,"q1":12875.0,"q3":20000.0,"n_bld":43,"n_raw":140,"social_share":0.286,"x":0.66421,"y":0.40833},{"id":"O54","name":"蘆洲","lines":"中和新蘆線","refs":["O54"],"median":19000.0,"q1":19000.0,"q3":19000.0,"n_bld":14,"n_raw":101,"social_share":0.802,"x":0.64896,"y":0.39238},{"id":"R01","name":"廣慈/奉天宮","lines":"淡水信義線","refs":["R01"],"median":17150.0,"q1":14188.0,"q3":24900.0,"n_bld":30,"n_raw":61,"social_share":0.213,"x":0.88461,"y":0.55168},{"id":"R02","name":"象山","lines":"淡水信義線","refs":["R02"],"median":23000.0,"q1":18350.0,"q3":31500.0,"n_bld":18,"n_raw":50,"social_share":0.18,"x":0.86009,"y":0.56649},{"id":"R03","name":"台北101/世貿","lines":"淡水信義線","refs":["R03"],"median":25128.0,"q1":17950.0,"q3":28875.0,"n_bld":44,"n_raw":134,"social_share":0.448,"x":0.84503,"y":0.56613},{"id":"R04","name":"信義安和","lines":"淡水信義線","refs":["R04"],"median":22000.0,"q1":15800.0,"q3":25000.0,"n_bld":49,"n_raw":150,"social_share":0.3,"x":0.82503,"y":0.56564},{"id":"R06","name":"大安森林公園","lines":"淡水信義線","refs":["R06"],"median":19900.0,"q1":16450.0,"q3":25373.0,"n_bld":18,"n_raw":100,"social_share":0.02,"x":0.78908,"y":0.56424},{"id":"G10","name":"中正紀念堂","lines":"松山新店線／淡水信義線","refs":["G10","R08"],"median":20500.0,"q1":18000.0,"q3":24250.0,"n_bld":40,"n_raw":123,"social_share":0.528,"x":0.7531,"y":0.56478},{"id":"R09","name":"台大醫院","lines":"淡水信義線","refs":["R09"],"median":16200.0,"q1":15000.0,"q3":17500.0,"n_bld":5,"n_raw":17,"social_share":0.412,"x":0.7492,"y":0.5384},{"id":"G14","name":"中山","lines":"松山新店線／淡水信義線","refs":["G14","R11"],"median":17000.0,"q1":15000.0,"q3":22000.0,"n_bld":96,"n_raw":913,"social_share":0.399,"x":0.75675,"y":0.50428},{"id":"R12","name":"雙連","lines":"淡水信義線","refs":["R12"],"median":19500.0,"q1":16000.0,"q3":24000.0,"n_bld":85,"n_raw":886,"social_share":0.523,"x":0.75693,"y":0.48908},{"id":"O11","name":"民權西路","lines":"中和新蘆線／淡水信義線","refs":["O11","R13"],"median":18000.0,"q1":15000.0,"q3":24000.0,"n_bld":49,"n_raw":296,"social_share":0.662,"x":0.75392,"y":0.47347},{"id":"R14","name":"圓山","lines":"淡水信義線","refs":["R14"],"median":18500.0,"q1":15900.0,"q3":24000.0,"n_bld":31,"n_raw":205,"social_share":0.22,"x":0.75464,"y":0.44835},{"id":"R15","name":"劍潭","lines":"淡水信義線","refs":["R15"],"median":15000.0,"q1":11500.0,"q3":19000.0,"n_bld":51,"n_raw":243,"social_share":0.634,"x":0.76284,"y":0.41172},{"id":"R16","name":"士林","lines":"淡水信義線","refs":["R16"],"median":15000.0,"q1":11250.0,"q3":19000.0,"n_bld":23,"n_raw":181,"social_share":0.304,"x":0.76438,"y":0.38633},{"id":"R17","name":"芝山","lines":"淡水信義線","refs":["R17"],"median":18600.0,"q1":16000.0,"q3":25100.0,"n_bld":25,"n_raw":136,"social_share":0.228,"x":0.75657,"y":0.36076},{"id":"R18","name":"明德","lines":"淡水信義線","refs":["R18"],"median":19000.0,"q1":14000.0,"q3":23000.0,"n_bld":21,"n_raw":78,"social_share":0.051,"x":0.74909,"y":0.34274},{"id":"R19","name":"石牌","lines":"淡水信義線","refs":["R19"],"median":17000.0,"q1":13500.0,"q3":18500.0,"n_bld":13,"n_raw":43,"social_share":0.186,"x":0.74281,"y":0.33044},{"id":"R20","name":"唭哩岸","lines":"淡水信義線","refs":["R20"],"median":18000.0,"q1":14188.0,"q3":23250.0,"n_bld":14,"n_raw":36,"social_share":0.306,"x":0.72535,"y":0.31438},{"id":"R21","name":"奇岩","lines":"淡水信義線","refs":["R21"],"median":16300.0,"q1":12812.0,"q3":18750.0,"n_bld":10,"n_raw":16,"social_share":0.688,"x":0.71615,"y":0.30257},{"id":"R22","name":"北投","lines":"淡水信義線","refs":["R22"],"median":18150.0,"q1":14500.0,"q3":23000.0,"n_bld":9,"n_raw":29,"social_share":0.655,"x":0.71143,"y":0.28689},{"id":"R22A","name":"新北投","lines":"淡水信義線","refs":["R22A"],"median":15900.0,"q1":12700.0,"q3":18000.0,"n_bld":69,"n_raw":533,"social_share":0.67,"x":0.71947,"y":0.2746},{"id":"R23","name":"復興崗","lines":"淡水信義線","refs":["R23"],"median":18120.0,"q1":15000.0,"q3":19900.0,"n_bld":9,"n_raw":23,"social_share":0.478,"x":0.68804,"y":0.27333},{"id":"R24","name":"忠義","lines":"淡水信義線","refs":["R24"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.66623,"y":0.2893},{"id":"R25","name":"關渡","lines":"淡水信義線","refs":["R25"],"median":14900.0,"q1":10350.0,"q3":16250.0,"n_bld":19,"n_raw":158,"social_share":0.835,"x":0.65478,"y":0.30232},{"id":"R26","name":"竹圍","lines":"淡水信義線","refs":["R26"],"median":14528.0,"q1":12225.0,"q3":17000.0,"n_bld":48,"n_raw":141,"social_share":0.348,"x":0.6418,"y":0.27458},{"id":"R27","name":"紅樹林","lines":"淡水信義線／淡海輕軌","refs":["R27","V01"],"median":16000.0,"q1":14600.0,"q3":17400.0,"n_bld":25,"n_raw":127,"social_share":0.724,"x":0.64193,"y":0.23204},{"id":"R28","name":"淡水","lines":"淡水信義線","refs":["R28"],"median":8164.0,"q1":7000.0,"q3":10188.0,"n_bld":98,"n_raw":427,"social_share":0.569,"x":0.62005,"y":0.20273},{"id":"V02","name":"竿蓁林","lines":"淡海輕軌","refs":["V02"],"median":15000.0,"q1":12000.0,"q3":16820.0,"n_bld":35,"n_raw":268,"social_share":0.81,"x":0.63786,"y":0.21538},{"id":"V03","name":"淡金鄧公","lines":"淡海輕軌","refs":["V03"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.64623,"y":0.19933},{"id":"V04","name":"淡江大學","lines":"淡海輕軌","refs":["V04"],"median":8000.0,"q1":7000.0,"q3":9307.0,"n_bld":99,"n_raw":500,"social_share":0.444,"x":0.63851,"y":0.18214},{"id":"V05","name":"淡金北新","lines":"淡海輕軌","refs":["V05"],"median":7600.0,"q1":6000.0,"q3":10000.0,"n_bld":129,"n_raw":881,"social_share":0.758,"x":0.63239,"y":0.17311},{"id":"V06","name":"新市一路","lines":"淡海輕軌","refs":["V06"],"median":10750.0,"q1":8500.0,"q3":13500.0,"n_bld":49,"n_raw":345,"social_share":0.823,"x":0.62582,"y":0.16731},{"id":"V07","name":"淡水行政中心","lines":"淡海輕軌","refs":["V07"],"median":17100.0,"q1":14625.0,"q3":19225.0,"n_bld":4,"n_raw":9,"social_share":1.0,"x":0.62022,"y":0.15649},{"id":"V08","name":"濱海義山","lines":"淡海輕軌","refs":["V08"],"median":12500.0,"q1":10388.0,"q3":15112.0,"n_bld":8,"n_raw":13,"social_share":0.846,"x":0.60842,"y":0.15486},{"id":"V09","name":"濱海沙崙","lines":"淡海輕軌","refs":["V09"],"median":17750.0,"q1":15525.0,"q3":19875.0,"n_bld":10,"n_raw":20,"social_share":0.9,"x":0.59895,"y":0.15327},{"id":"V10","name":"淡海新市鎮","lines":"淡海輕軌","refs":["V10"],"median":14000.0,"q1":12000.0,"q3":15000.0,"n_bld":31,"n_raw":133,"social_share":0.992,"x":0.60095,"y":0.14234},{"id":"V11","name":"崁頂","lines":"淡海輕軌","refs":["V11"],"median":15300.0,"q1":13938.0,"q3":17125.0,"n_bld":20,"n_raw":42,"social_share":0.905,"x":0.60508,"y":0.13132},{"id":"V26","name":"淡水漁人碼頭","lines":"淡海輕軌","refs":["V26"],"median":10000.0,"q1":8500.0,"q3":12000.0,"n_bld":25,"n_raw":111,"social_share":0.811,"x":0.57606,"y":0.1714},{"id":"V27","name":"沙崙","lines":"淡海輕軌","refs":["V27"],"median":null,"q1":null,"q3":null,"n_bld":0,"n_raw":0,"social_share":null,"x":0.57448,"y":0.15969},{"id":"V28","name":"臺北海洋大學","lines":"淡海輕軌","refs":["V28"],"median":10500.0,"q1":8450.0,"q3":13486.0,"n_bld":20,"n_raw":76,"social_share":0.947,"x":0.59014,"y":0.1518},{"id":"Y09","name":"秀朗橋","lines":"環狀線","refs":["Y09"],"median":14000.0,"q1":12875.0,"q3":16062.0,"n_bld":24,"n_raw":150,"social_share":0.493,"x":0.77272,"y":0.71378},{"id":"Y10","name":"景平","lines":"環狀線","refs":["Y10"],"median":15800.0,"q1":13500.0,"q3":18000.0,"n_bld":53,"n_raw":1224,"social_share":0.616,"x":0.75338,"y":0.70708},{"id":"Y12","name":"中和","lines":"環狀線","refs":["Y12"],"median":16500.0,"q1":13500.0,"q3":19800.0,"n_bld":69,"n_raw":464,"social_share":0.474,"x":0.70866,"y":0.67029},{"id":"Y13","name":"橋和","lines":"環狀線","refs":["Y13"],"median":16750.0,"q1":15050.0,"q3":18875.0,"n_bld":10,"n_raw":103,"social_share":0.689,"x":0.69657,"y":0.66217},{"id":"Y14","name":"中原","lines":"環狀線","refs":["Y14"],"median":14550.0,"q1":11250.0,"q3":16250.0,"n_bld":20,"n_raw":39,"social_share":0.436,"x":0.68381,"y":0.64961},{"id":"Y15","name":"板新","lines":"環狀線","refs":["Y15"],"median":16400.0,"q1":13602.0,"q3":19375.0,"n_bld":62,"n_raw":267,"social_share":0.251,"x":0.65886,"y":0.62761},{"id":"Y17","name":"新埔民生","lines":"環狀線","refs":["Y17"],"median":15500.0,"q1":13000.0,"q3":18382.0,"n_bld":55,"n_raw":350,"social_share":0.523,"x":0.64756,"y":0.58856},{"id":"Y19","name":"幸福","lines":"環狀線","refs":["Y19"],"median":16000.0,"q1":15000.0,"q3":18500.0,"n_bld":49,"n_raw":112,"social_share":0.679,"x":0.63582,"y":0.51237}],"segments":[{"line":"A","a":"A1","b":"A2","dashed":false,"pts":[[0.7482,0.52015],[0.6843,0.49607]]},{"line":"A","a":"A2","b":"A3","dashed":false,"pts":[[0.6843,0.49607],[0.63565,0.47753]]},{"line":"A","a":"A3","b":"A4","dashed":false,"pts":[[0.63565,0.47753],[0.60857,0.48434]]},{"line":"A","a":"A4","b":"A5","dashed":false,"pts":[[0.60857,0.48434],[0.59536,0.50232]]},{"line":"A","a":"A5","b":"A6","dashed":false,"pts":[[0.59536,0.50232],[0.55826,0.56494]]},{"line":"A","a":"A6","b":"A7","dashed":false,"pts":[[0.55826,0.56494],[0.48328,0.54009]]},{"line":"A","a":"A7","b":"A8","dashed":false,"pts":[[0.48328,0.54009],[0.46062,0.48114]]},{"line":"A","a":"A8","b":"A9","dashed":false,"pts":[[0.46062,0.48114],[0.44405,0.4648]]},{"line":"BL","a":"BL01","b":"BL02","dashed":false,"pts":[[0.53311,0.8328],[0.57339,0.80395]]},{"line":"BL","a":"BL02","b":"BL03","dashed":false,"pts":[[0.57339,0.80395],[0.59301,0.77901]]},{"line":"BL","a":"BL03","b":"BL04","dashed":false,"pts":[[0.59301,0.77901],[0.60476,0.73248]]},{"line":"BL","a":"BL04","b":"BL05","dashed":false,"pts":[[0.60476,0.73248],[0.6143,0.68749]]},{"line":"BL","a":"BL05","b":"BL06","dashed":false,"pts":[[0.6143,0.68749],[0.63049,0.64754]]},{"line":"BL","a":"BL06","b":"BL07","dashed":false,"pts":[[0.63049,0.64754],[0.64064,0.62654]]},{"line":"BL","a":"BL07","b":"BL08","dashed":false,"pts":[[0.64064,0.62654],[0.65078,0.59742]]},{"line":"BL","a":"BL08","b":"BL09","dashed":false,"pts":[[0.65078,0.59742],[0.66049,0.57444]]},{"line":"BL","a":"BL09","b":"BL10","dashed":false,"pts":[[0.66049,0.57444],[0.71568,0.55868]]},{"line":"BL","a":"BL10","b":"BL11","dashed":false,"pts":[[0.71568,0.55868],[0.73376,0.53503]]},{"line":"BL","a":"BL11","b":"BL12","dashed":false,"pts":[[0.73376,0.53503],[0.7482,0.52015]]},{"line":"BL","a":"BL12","b":"BL13","dashed":false,"pts":[[0.7482,0.52015],[0.76359,0.5286]]},{"line":"BL","a":"BL13","b":"BL14","dashed":false,"pts":[[0.76359,0.5286],[0.78293,0.53637]]},{"line":"BL","a":"BL14","b":"BL15","dashed":false,"pts":[[0.78293,0.53637],[0.80522,0.53873]]},{"line":"BL","a":"BL15","b":"BL16","dashed":false,"pts":[[0.80522,0.53873],[0.81682,0.53883]]},{"line":"BL","a":"BL16","b":"BL17","dashed":false,"pts":[[0.81682,0.53883],[0.83292,0.53936]]},{"line":"BL","a":"BL17","b":"BL18","dashed":false,"pts":[[0.83292,0.53936],[0.85065,0.54004]]},{"line":"BL","a":"BL18","b":"BL19","dashed":false,"pts":[[0.85065,0.54004],[0.87023,0.54083]]},{"line":"BL","a":"BL19","b":"BL20","dashed":false,"pts":[[0.87023,0.54083],[0.88261,0.52867]]},{"line":"BL","a":"BL20","b":"BL21","dashed":false,"pts":[[0.88261,0.52867],[0.90308,0.51083]]},{"line":"BL","a":"BL21","b":"BL22","dashed":false,"pts":[[0.90308,0.51083],[0.93033,0.50592]]},{"line":"BL","a":"BL22","b":"BL23","dashed":false,"pts":[[0.93033,0.50592],[0.95,0.49722]]},{"line":"R","a":"R01","b":"R02","dashed":false,"pts":[[0.88461,0.55168],[0.86009,0.56649]]},{"line":"R","a":"R02","b":"R03","dashed":false,"pts":[[0.86009,0.56649],[0.84503,0.56613]]},{"line":"R","a":"R03","b":"R04","dashed":false,"pts":[[0.84503,0.56613],[0.82503,0.56564]]},{"line":"R","a":"R04","b":"R05","dashed":false,"pts":[[0.82503,0.56564],[0.80612,0.56499]]},{"line":"R","a":"R05","b":"R06","dashed":false,"pts":[[0.80612,0.56499],[0.78908,0.56424]]},{"line":"R","a":"R06","b":"R07","dashed":false,"pts":[[0.78908,0.56424],[0.77667,0.56333]]},{"line":"R","a":"R07","b":"R08","dashed":false,"pts":[[0.77667,0.56333],[0.7531,0.56478]]},{"line":"R","a":"R08","b":"R09","dashed":false,"pts":[[0.7531,0.56478],[0.7492,0.5384]]},{"line":"R","a":"R09","b":"R10","dashed":false,"pts":[[0.7492,0.5384],[0.7482,0.52015]]},{"line":"R","a":"R10","b":"R11","dashed":false,"pts":[[0.7482,0.52015],[0.75675,0.50428]]},{"line":"R","a":"R11","b":"R12","dashed":false,"pts":[[0.75675,0.50428],[0.75693,0.48908]]},{"line":"R","a":"R12","b":"R13","dashed":false,"pts":[[0.75693,0.48908],[0.75392,0.47347]]},{"line":"R","a":"R13","b":"R14","dashed":false,"pts":[[0.75392,0.47347],[0.75464,0.44835]]},{"line":"R","a":"R14","b":"R15","dashed":false,"pts":[[0.75464,0.44835],[0.76284,0.41172]]},{"line":"R","a":"R15","b":"R16","dashed":false,"pts":[[0.76284,0.41172],[0.76438,0.38633]]},{"line":"R","a":"R16","b":"R17","dashed":false,"pts":[[0.76438,0.38633],[0.75657,0.36076]]},{"line":"R","a":"R17","b":"R18","dashed":false,"pts":[[0.75657,0.36076],[0.74909,0.34274]]},{"line":"R","a":"R18","b":"R19","dashed":false,"pts":[[0.74909,0.34274],[0.74281,0.33044]]},{"line":"R","a":"R19","b":"R20","dashed":false,"pts":[[0.74281,0.33044],[0.72535,0.31438]]},{"line":"R","a":"R20","b":"R21","dashed":false,"pts":[[0.72535,0.31438],[0.71615,0.30257]]},{"line":"R","a":"R21","b":"R22","dashed":false,"pts":[[0.71615,0.30257],[0.71143,0.28689]]},{"line":"R","a":"R22","b":"R23","dashed":false,"pts":[[0.71143,0.28689],[0.68804,0.27333]]},{"line":"R","a":"R23","b":"R24","dashed":false,"pts":[[0.68804,0.27333],[0.66623,0.2893]]},{"line":"R","a":"R24","b":"R25","dashed":false,"pts":[[0.66623,0.2893],[0.65478,0.30232]]},{"line":"R","a":"R25","b":"R26","dashed":false,"pts":[[0.65478,0.30232],[0.6418,0.27458]]},{"line":"R","a":"R26","b":"R27","dashed":false,"pts":[[0.6418,0.27458],[0.64193,0.23204]]},{"line":"R","a":"R27","b":"R28","dashed":false,"pts":[[0.64193,0.23204],[0.62005,0.20273]]},{"line":"O","a":"O01","b":"O02","dashed":false,"pts":[[0.73748,0.71491],[0.72966,0.70178]]},{"line":"O","a":"O02","b":"O03","dashed":false,"pts":[[0.72966,0.70178],[0.74109,0.66995]]},{"line":"O","a":"O03","b":"O04","dashed":false,"pts":[[0.74109,0.66995],[0.75,0.63081]]},{"line":"O","a":"O04","b":"O05","dashed":false,"pts":[[0.75,0.63081],[0.76449,0.58763]]},{"line":"O","a":"O05","b":"O06","dashed":false,"pts":[[0.76449,0.58763],[0.77667,0.56333]]},{"line":"O","a":"O06","b":"O07","dashed":false,"pts":[[0.77667,0.56333],[0.78293,0.53637]]},{"line":"O","a":"O07","b":"O08","dashed":false,"pts":[[0.78293,0.53637],[0.78209,0.50615]]},{"line":"O","a":"O08","b":"O09","dashed":false,"pts":[[0.78209,0.50615],[0.78142,0.48373]]},{"line":"O","a":"O09","b":"O10","dashed":false,"pts":[[0.78142,0.48373],[0.7681,0.47399]]},{"line":"O","a":"O10","b":"O11","dashed":false,"pts":[[0.7681,0.47399],[0.75392,0.47347]]},{"line":"O","a":"O11","b":"O12","dashed":false,"pts":[[0.75392,0.47347],[0.74069,0.47244]]},{"line":"O","a":"O12","b":"O13","dashed":false,"pts":[[0.74069,0.47244],[0.7168,0.4725]]},{"line":"O","a":"O13","b":"O14","dashed":false,"pts":[[0.7168,0.4725],[0.7002,0.48117]]},{"line":"O","a":"O14","b":"O15","dashed":false,"pts":[[0.7002,0.48117],[0.6843,0.49607]]},{"line":"O","a":"O15","b":"O16","dashed":false,"pts":[[0.6843,0.49607],[0.65912,0.5234]]},{"line":"O","a":"O16","b":"O17","dashed":false,"pts":[[0.65912,0.5234],[0.6367,0.54456]]},{"line":"O","a":"O17","b":"O18","dashed":false,"pts":[[0.6367,0.54456],[0.62107,0.55531]]},{"line":"O","a":"O18","b":"O19","dashed":false,"pts":[[0.62107,0.55531],[0.58346,0.56696]]},{"line":"O","a":"O19","b":"O20","dashed":false,"pts":[[0.58346,0.56696],[0.55671,0.57934]]},{"line":"O","a":"O20","b":"O21","dashed":false,"pts":[[0.55671,0.57934],[0.53277,0.60204]]},{"line":"O","a":"O50","b":"O51","dashed":false,"pts":[[0.71027,0.45245],[0.68906,0.43283]]},{"line":"O","a":"O51","b":"O52","dashed":false,"pts":[[0.68906,0.43283],[0.67728,0.42283]]},{"line":"O","a":"O52","b":"O53","dashed":false,"pts":[[0.67728,0.42283],[0.66421,0.40833]]},{"line":"O","a":"O53","b":"O54","dashed":false,"pts":[[0.66421,0.40833],[0.64896,0.39238]]},{"line":"Y","a":"Y07","b":"Y08","dashed":false,"pts":[[0.81053,0.74171],[0.77911,0.73587]]},{"line":"Y","a":"Y08","b":"Y09","dashed":false,"pts":[[0.77911,0.73587],[0.77272,0.71378]]},{"line":"Y","a":"Y09","b":"Y10","dashed":false,"pts":[[0.77272,0.71378],[0.75338,0.70708]]},{"line":"Y","a":"Y10","b":"Y11","dashed":false,"pts":[[0.75338,0.70708],[0.72966,0.70178]]},{"line":"Y","a":"Y11","b":"Y12","dashed":false,"pts":[[0.72966,0.70178],[0.70866,0.67029]]},{"line":"Y","a":"Y12","b":"Y13","dashed":false,"pts":[[0.70866,0.67029],[0.69657,0.66217]]},{"line":"Y","a":"Y13","b":"Y14","dashed":false,"pts":[[0.69657,0.66217],[0.68381,0.64961]]},{"line":"Y","a":"Y14","b":"Y15","dashed":false,"pts":[[0.68381,0.64961],[0.65886,0.62761]]},{"line":"Y","a":"Y15","b":"Y16","dashed":false,"pts":[[0.65886,0.62761],[0.64064,0.62654]]},{"line":"Y","a":"Y16","b":"Y17","dashed":false,"pts":[[0.64064,0.62654],[0.64756,0.58856]]},{"line":"Y","a":"Y17","b":"Y18","dashed":false,"pts":[[0.64756,0.58856],[0.6367,0.54456]]},{"line":"Y","a":"Y18","b":"Y19","dashed":false,"pts":[[0.6367,0.54456],[0.63582,0.51237]]},{"line":"Y","a":"Y19","b":"Y20","dashed":false,"pts":[[0.63582,0.51237],[0.63565,0.47753]]},{"line":"BR","a":"BR01","b":"BR02","dashed":false,"pts":[[0.89008,0.68462],[0.87651,0.68487]]},{"line":"BR","a":"BR02","b":"BR03","dashed":false,"pts":[[0.87651,0.68487],[0.86544,0.68357]]},{"line":"BR","a":"BR03","b":"BR04","dashed":false,"pts":[[0.86544,0.68357],[0.8436,0.68061]]},{"line":"BR","a":"BR04","b":"BR05","dashed":false,"pts":[[0.8436,0.68061],[0.83989,0.65907]]},{"line":"BR","a":"BR05","b":"BR06","dashed":false,"pts":[[0.83989,0.65907],[0.84091,0.6143]]},{"line":"BR","a":"BR06","b":"BR07","dashed":false,"pts":[[0.84091,0.6143],[0.82766,0.59623]]},{"line":"BR","a":"BR07","b":"BR08","dashed":false,"pts":[[0.82766,0.59623],[0.80713,0.58865]]},{"line":"BR","a":"BR08","b":"BR09","dashed":false,"pts":[[0.80713,0.58865],[0.80612,0.56499]]},{"line":"BR","a":"BR09","b":"BR10","dashed":false,"pts":[[0.80612,0.56499],[0.80522,0.53873]]},{"line":"BR","a":"BR10","b":"BR11","dashed":false,"pts":[[0.80522,0.53873],[0.80397,0.5067]]},{"line":"BR","a":"BR11","b":"BR12","dashed":false,"pts":[[0.80397,0.5067],[0.80306,0.47991]]},{"line":"BR","a":"BR12","b":"BR13","dashed":false,"pts":[[0.80306,0.47991],[0.81728,0.47277]]},{"line":"BR","a":"BR13","b":"BR14","dashed":false,"pts":[[0.81728,0.47277],[0.80641,0.42416]]},{"line":"BR","a":"BR14","b":"BR15","dashed":false,"pts":[[0.80641,0.42416],[0.82131,0.41016]]},{"line":"BR","a":"BR15","b":"BR16","dashed":false,"pts":[[0.82131,0.41016],[0.84412,0.4176]]},{"line":"BR","a":"BR16","b":"BR17","dashed":false,"pts":[[0.84412,0.4176],[0.8597,0.42357]]},{"line":"BR","a":"BR17","b":"BR18","dashed":false,"pts":[[0.8597,0.42357],[0.8788,0.42787]]},{"line":"BR","a":"BR18","b":"BR19","dashed":false,"pts":[[0.8788,0.42787],[0.89522,0.41394]]},{"line":"BR","a":"BR19","b":"BR20","dashed":false,"pts":[[0.89522,0.41394],[0.91072,0.4132]]},{"line":"BR","a":"BR20","b":"BR21","dashed":false,"pts":[[0.91072,0.4132],[0.92385,0.44481]]},{"line":"BR","a":"BR21","b":"BR22","dashed":false,"pts":[[0.92385,0.44481],[0.93385,0.45999]]},{"line":"BR","a":"BR22","b":"BR23","dashed":false,"pts":[[0.93385,0.45999],[0.94489,0.48213]]},{"line":"BR","a":"BR23","b":"BR24","dashed":false,"pts":[[0.94489,0.48213],[0.95,0.49722]]},{"line":"G","a":"G01","b":"G02","dashed":false,"pts":[[0.8064,0.83963],[0.81317,0.8019]]},{"line":"G","a":"G02","b":"G03","dashed":false,"pts":[[0.81317,0.8019],[0.81524,0.77184]]},{"line":"G","a":"G03","b":"G04","dashed":false,"pts":[[0.81524,0.77184],[0.81053,0.74171]]},{"line":"G","a":"G04","b":"G05","dashed":false,"pts":[[0.81053,0.74171],[0.80723,0.70404]]},{"line":"G","a":"G05","b":"G06","dashed":false,"pts":[[0.80723,0.70404],[0.80173,0.67177]]},{"line":"G","a":"G06","b":"G07","dashed":false,"pts":[[0.80173,0.67177],[0.78961,0.62629]]},{"line":"G","a":"G07","b":"G08","dashed":false,"pts":[[0.78961,0.62629],[0.7765,0.60723]]},{"line":"G","a":"G08","b":"G09","dashed":false,"pts":[[0.7765,0.60723],[0.76449,0.58763]]},{"line":"G","a":"G09","b":"G10","dashed":false,"pts":[[0.76449,0.58763],[0.7531,0.56478]]},{"line":"G","a":"G10","b":"G11","dashed":false,"pts":[[0.7531,0.56478],[0.73865,0.5567]]},{"line":"G","a":"G11","b":"G12","dashed":false,"pts":[[0.73865,0.5567],[0.73376,0.53503]]},{"line":"G","a":"G12","b":"G13","dashed":false,"pts":[[0.73376,0.53503],[0.73685,0.51419]]},{"line":"G","a":"G13","b":"G14","dashed":false,"pts":[[0.73685,0.51419],[0.75675,0.50428]]},{"line":"G","a":"G14","b":"G15","dashed":false,"pts":[[0.75675,0.50428],[0.78209,0.50615]]},{"line":"G","a":"G15","b":"G16","dashed":false,"pts":[[0.78209,0.50615],[0.80397,0.5067]]},{"line":"G","a":"G16","b":"G17","dashed":false,"pts":[[0.80397,0.5067],[0.81907,0.50716]]},{"line":"G","a":"G17","b":"G18","dashed":false,"pts":[[0.81907,0.50716],[0.84474,0.50795]]},{"line":"G","a":"G18","b":"G19","dashed":false,"pts":[[0.84474,0.50795],[0.87144,0.51212]]},{"line":"K","a":"K01","b":"K02","dashed":false,"pts":[[0.69524,0.88891],[0.70557,0.86939]]},{"line":"K","a":"K02","b":"K03","dashed":false,"pts":[[0.70557,0.86939],[0.71791,0.85776]]},{"line":"K","a":"K03","b":"K04","dashed":false,"pts":[[0.71791,0.85776],[0.73029,0.8545]]},{"line":"K","a":"K04","b":"K05","dashed":false,"pts":[[0.73029,0.8545],[0.74355,0.85001]]},{"line":"K","a":"K05","b":"K06","dashed":false,"pts":[[0.74355,0.85001],[0.75854,0.81081]]},{"line":"K","a":"K06","b":"K07","dashed":false,"pts":[[0.75854,0.81081],[0.76281,0.78243]]},{"line":"K","a":"K07","b":"K08","dashed":false,"pts":[[0.76281,0.78243],[0.75975,0.73939]]},{"line":"K","a":"K08","b":"K09","dashed":false,"pts":[[0.75975,0.73939],[0.77911,0.73587]]},{"line":"LB","a":"LB02","b":"LB03","dashed":false,"pts":[[0.51482,0.85758],[0.48958,0.89728]]},{"line":"LB","a":"LB03","b":"LB04","dashed":false,"pts":[[0.48958,0.89728],[0.45686,0.92868]]},{"line":"LB","a":"LB04","b":"LB05","dashed":false,"pts":[[0.45686,0.92868],[0.44428,0.91686]]},{"line":"LB","a":"LB05","b":"LB06","dashed":false,"pts":[[0.44428,0.91686],[0.42344,0.91925]]},{"line":"LB","a":"LB06","b":"LB07","dashed":false,"pts":[[0.42344,0.91925],[0.40196,0.92071]]},{"line":"LB","a":"LB07","b":"LB08","dashed":false,"pts":[[0.40196,0.92071],[0.38455,0.85973]]},{"line":"LB","a":"LB08","b":"LB09","dashed":false,"pts":[[0.38455,0.85973],[0.36745,0.86242]]},{"line":"LB","a":"LB09","b":"LB10","dashed":false,"pts":[[0.36745,0.86242],[0.35202,0.8509]]},{"line":"LB","a":"LB10","b":"LB11","dashed":false,"pts":[[0.35202,0.8509],[0.3373,0.82829]]},{"line":"LB","a":"LB11","b":"LB12","dashed":false,"pts":[[0.3373,0.82829],[0.33,0.80453]]},{"line":"V","a":"V01","b":"V02","dashed":false,"pts":[[0.64193,0.23204],[0.63786,0.21538]]},{"line":"V","a":"V02","b":"V03","dashed":false,"pts":[[0.63786,0.21538],[0.64623,0.19933]]},{"line":"V","a":"V03","b":"V04","dashed":false,"pts":[[0.64623,0.19933],[0.63851,0.18214]]},{"line":"V","a":"V04","b":"V05","dashed":false,"pts":[[0.63851,0.18214],[0.63239,0.17311]]},{"line":"V","a":"V05","b":"V06","dashed":false,"pts":[[0.63239,0.17311],[0.62582,0.16731]]},{"line":"V","a":"V06","b":"V07","dashed":false,"pts":[[0.62582,0.16731],[0.62022,0.15649]]},{"line":"V","a":"V07","b":"V08","dashed":false,"pts":[[0.62022,0.15649],[0.60842,0.15486]]},{"line":"V","a":"V08","b":"V09","dashed":false,"pts":[[0.60842,0.15486],[0.59895,0.15327]]},{"line":"V","a":"V09","b":"V10","dashed":false,"pts":[[0.59895,0.15327],[0.60095,0.14234]]},{"line":"V","a":"V10","b":"V11","dashed":false,"pts":[[0.60095,0.14234],[0.60508,0.13132]]},{"line":"V","a":"V26","b":"V27","dashed":false,"pts":[[0.57606,0.1714],[0.57448,0.15969]]},{"line":"O","a":"O12","b":"O50","dashed":false,"pts":[[0.74069,0.47244],[0.71027,0.45245]]},{"line":"V","a":"V09","b":"V28","dashed":false,"pts":[[0.59895,0.15327],[0.59014,0.1518]]},{"line":"R","a":"R22","b":"R22A","dashed":false,"pts":[[0.71143,0.28689],[0.71947,0.2746]]},{"line":"G","a":"G03","b":"G03A","dashed":false,"pts":[[0.81524,0.77184],[0.78798,0.78454]]}],"lines":[{"id":"R","name":"淡水信義線","color":"#d0675c","main":["R01","R02","R03","R04","R05","R06","R07","R08","R09","R10","R11","R12","R13","R14","R15","R16","R17","R18","R19","R20","R21","R22","R23","R24","R25","R26","R27","R28"],"branches":[{"from":"R22","refs":["R22A"]}],"car":"high"},{"id":"BL","name":"板南線","color":"#5b8cc8","main":["BL01","BL02","BL03","BL04","BL05","BL06","BL07","BL08","BL09","BL10","BL11","BL12","BL13","BL14","BL15","BL16","BL17","BL18","BL19","BL20","BL21","BL22","BL23"],"branches":[],"car":"high"},{"id":"G","name":"松山新店線","color":"#4f9b74","main":["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10","G11","G12","G13","G14","G15","G16","G17","G18","G19"],"branches":[{"from":"G03","refs":["G03A"]}],"car":"high"},{"id":"O","name":"中和新蘆線","color":"#e2a64a","main":["O01","O02","O03","O04","O05","O06","O07","O08","O09","O10","O11","O12","O13","O14","O15","O16","O17","O18","O19","O20","O21"],"branches":[{"from":"O12","refs":["O50","O51","O52","O53","O54"]}],"car":"high"},{"id":"BR","name":"文湖線","color":"#b08a62","main":["BR01","BR02","BR03","BR04","BR05","BR06","BR07","BR08","BR09","BR10","BR11","BR12","BR13","BR14","BR15","BR16","BR17","BR18","BR19","BR20","BR21","BR22","BR23","BR24"],"branches":[],"car":"wenhu"},{"id":"Y","name":"環狀線","color":"#d9c25a","main":["Y07","Y08","Y09","Y10","Y11","Y12","Y13","Y14","Y15","Y16","Y17","Y18","Y19","Y20"],"branches":[],"car":"circular"},{"id":"A","name":"機場捷運","color":"#9a7cc4","main":["A1","A2","A3","A4","A5","A6","A7","A8","A9"],"branches":[],"car":"airport"},{"id":"V","name":"淡海輕軌","color":"#9cc46a","main":["V01","V02","V03","V04","V05","V06","V07","V08","V09","V10","V11"],"branches":[{"from":"V09","refs":["V28","V27","V26"]}],"car":"lightrail"},{"id":"K","name":"安坑輕軌","color":"#c9a67c","main":["K01","K02","K03","K04","K05","K06","K07","K08","K09"],"branches":[],"car":"lightrail"},{"id":"LB","name":"三鶯線","color":"#8cc0e0","main":["LB02","LB03","LB04","LB05","LB06","LB07","LB08","LB09","LB10","LB11","LB12"],"branches":[],"car":"sanying"}],"env":{"A1":{"under":true,"scene":"tunnel"},"BL12":{"under":true,"scene":"tunnel"},"R10":{"under":true,"scene":"tunnel"},"A2":{"under":false,"scene":"suburb"},"O15":{"under":true,"scene":"tunnel"},"A3":{"under":false,"scene":"suburb"},"Y20":{"under":false,"scene":"suburb"},"A4":{"under":false,"scene":"suburb"},"A5":{"under":false,"scene":"suburb"},"A6":{"under":false,"scene":"suburb"},"A7":{"under":false,"scene":"suburb"},"A8":{"under":false,"scene":"suburb"},"A9":{"under":false,"scene":"suburb"},"BL01":{"under":true,"scene":"tunnel"},"BL02":{"under":true,"scene":"tunnel"},"BL03":{"under":true,"scene":"tunnel"},"BL04":{"under":true,"scene":"tunnel"},"BL05":{"under":true,"scene":"tunnel"},"BL06":{"under":true,"scene":"tunnel"},"BL07":{"under":true,"scene":"tunnel"},"Y16":{"under":false,"scene":"suburb"},"BL08":{"under":true,"scene":"tunnel"},"BL09":{"under":true,"scene":"tunnel"},"BL10":{"under":true,"scene":"tunnel"},"BL13":{"under":true,"scene":"tunnel"},"BL14":{"under":true,"scene":"tunnel"},"O07":{"under":true,"scene":"tunnel"},"BL16":{"under":true,"scene":"tunnel"},"BL17":{"under":true,"scene":"tunnel"},"BL18":{"under":true,"scene":"tunnel"},"BL19":{"under":true,"scene":"tunnel"},"BL20":{"under":true,"scene":"tunnel"},"BL21":{"under":true,"scene":"tunnel"},"BL22":{"under":true,"scene":"tunnel"},"BL23":{"under":true,"scene":"tunnel"},"BR24":{"under":false,"scene":"city2"},"BR01":{"under":false,"scene":"city2"},"BR02":{"under":false,"scene":"city2"},"BR03":{"under":false,"scene":"city"},"BR04":{"under":false,"scene":"city"},"BR05":{"under":false,"scene":"city"},"BR06":{"under":false,"scene":"city"},"BR07":{"under":false,"scene":"city"},"BR08":{"under":false,"scene":"city"},"BR09":{"under":false,"scene":"city"},"R05":{"under":true,"scene":"tunnel"},"BL15":{"under":true,"scene":"tunnel"},"BR10":{"under":false,"scene":"city"},"BR11":{"under":false,"scene":"city"},"G16":{"under":true,"scene":"tunnel"},"BR12":{"under":false,"scene":"city"},"BR13":{"under":true,"scene":"tunnel"},"BR14":{"under":true,"scene":"tunnel"},"BR15":{"under":false,"scene":"city2"},"BR16":{"under":false,"scene":"city2"},"BR17":{"under":false,"scene":"city2"},"BR18":{"under":false,"scene":"city2"},"BR19":{"under":false,"scene":"city2"},"BR20":{"under":false,"scene":"city2"},"BR21":{"under":false,"scene":"city2"},"BR22":{"under":false,"scene":"city2"},"BR23":{"under":false,"scene":"city2"},"G01":{"under":false,"scene":"suburb"},"G02":{"under":true,"scene":"tunnel"},"G03":{"under":true,"scene":"tunnel"},"G03A":{"under":false,"scene":"suburb"},"G04":{"under":true,"scene":"tunnel"},"Y07":{"under":false,"scene":"suburb"},"G05":{"under":true,"scene":"tunnel"},"G06":{"under":true,"scene":"tunnel"},"G07":{"under":true,"scene":"tunnel"},"G08":{"under":true,"scene":"tunnel"},"G11":{"under":true,"scene":"tunnel"},"BL11":{"under":true,"scene":"tunnel"},"G12":{"under":true,"scene":"tunnel"},"G13":{"under":true,"scene":"tunnel"},"G17":{"under":true,"scene":"tunnel"},"G18":{"under":true,"scene":"tunnel"},"G19":{"under":true,"scene":"tunnel"},"K01":{"under":false,"scene":"suburb"},"K02":{"under":false,"scene":"suburb"},"K03":{"under":false,"scene":"suburb"},"K04":{"under":false,"scene":"suburb"},"K05":{"under":false,"scene":"suburb"},"K06":{"under":false,"scene":"suburb"},"K07":{"under":false,"scene":"suburb"},"K08":{"under":false,"scene":"suburb"},"K09":{"under":false,"scene":"suburb"},"Y08":{"under":false,"scene":"suburb"},"LB02":{"under":false,"scene":"suburb"},"LB03":{"under":false,"scene":"suburb"},"LB04":{"under":false,"scene":"suburb"},"LB05":{"under":false,"scene":"suburb"},"LB06":{"under":false,"scene":"suburb"},"LB07":{"under":false,"scene":"suburb"},"LB08":{"under":false,"scene":"suburb"},"LB09":{"under":false,"scene":"suburb"},"LB10":{"under":false,"scene":"suburb"},"LB11":{"under":false,"scene":"suburb"},"LB12":{"under":false,"scene":"suburb"},"O01":{"under":true,"scene":"tunnel"},"O02":{"under":true,"scene":"tunnel"},"Y11":{"under":false,"scene":"suburb"},"O03":{"under":true,"scene":"tunnel"},"O04":{"under":true,"scene":"tunnel"},"G09":{"under":true,"scene":"tunnel"},"O05":{"under":true,"scene":"tunnel"},"O06":{"under":true,"scene":"tunnel"},"R07":{"under":true,"scene":"tunnel"},"G15":{"under":true,"scene":"tunnel"},"O08":{"under":true,"scene":"tunnel"},"O09":{"under":true,"scene":"tunnel"},"O10":{"under":true,"scene":"tunnel"},"O12":{"under":true,"scene":"tunnel"},"O13":{"under":true,"scene":"tunnel"},"O14":{"under":true,"scene":"tunnel"},"O16":{"under":true,"scene":"tunnel"},"O17":{"under":true,"scene":"tunnel"},"Y18":{"under":false,"scene":"suburb"},"O18":{"under":true,"scene":"tunnel"},"O19":{"under":true,"scene":"tunnel"},"O20":{"under":true,"scene":"tunnel"},"O21":{"under":true,"scene":"tunnel"},"O50":{"under":true,"scene":"tunnel"},"O51":{"under":true,"scene":"tunnel"},"O52":{"under":true,"scene":"tunnel"},"O53":{"under":true,"scene":"tunnel"},"O54":{"under":true,"scene":"tunnel"},"R01":{"under":true,"scene":"tunnel"},"R02":{"under":true,"scene":"tunnel"},"R03":{"under":true,"scene":"tunnel"},"R04":{"under":true,"scene":"tunnel"},"R06":{"under":true,"scene":"tunnel"},"G10":{"under":true,"scene":"tunnel"},"R08":{"under":true,"scene":"tunnel"},"R09":{"under":true,"scene":"tunnel"},"G14":{"under":true,"scene":"tunnel"},"R11":{"under":true,"scene":"tunnel"},"R12":{"under":true,"scene":"tunnel"},"O11":{"under":true,"scene":"tunnel"},"R13":{"under":true,"scene":"tunnel"},"R14":{"under":false,"scene":"city2"},"R15":{"under":false,"scene":"city2"},"R16":{"under":false,"scene":"city2"},"R17":{"under":false,"scene":"city2"},"R18":{"under":false,"scene":"city2"},"R19":{"under":false,"scene":"city2"},"R20":{"under":false,"scene":"city2"},"R21":{"under":false,"scene":"city2"},"R22":{"under":false,"scene":"city2"},"R22A":{"under":false,"scene":"city2"},"R23":{"under":false,"scene":"city2"},"R24":{"under":false,"scene":"city2"},"R25":{"under":false,"scene":"city2"},"R26":{"under":false,"scene":"river"},"R27":{"under":false,"scene":"river"},"V01":{"under":false,"scene":"river"},"R28":{"under":false,"scene":"river"},"V02":{"under":false,"scene":"river"},"V03":{"under":false,"scene":"river"},"V04":{"under":false,"scene":"river"},"V05":{"under":false,"scene":"river"},"V06":{"under":false,"scene":"river"},"V07":{"under":false,"scene":"river"},"V08":{"under":false,"scene":"river"},"V09":{"under":false,"scene":"river"},"V10":{"under":false,"scene":"river"},"V11":{"under":false,"scene":"river"},"V26":{"under":false,"scene":"river"},"V27":{"under":false,"scene":"river"},"V28":{"under":false,"scene":"river"},"Y09":{"under":false,"scene":"suburb"},"Y10":{"under":false,"scene":"suburb"},"Y12":{"under":false,"scene":"suburb"},"Y13":{"under":false,"scene":"suburb"},"Y14":{"under":false,"scene":"suburb"},"Y15":{"under":false,"scene":"suburb"},"Y17":{"under":false,"scene":"suburb"},"Y19":{"under":false,"scene":"suburb"}},"win":{"airport_desk":[0,33.73,100,66.44],"airport_mob":[0.0,32.7,64.77,54.3],"circular_desk":[0,33.73,100,66.44],"circular_mob":[0.0,32.7,64.77,54.3],"high_desk":[0,33.73,100,66.44],"high_mob":[0.0,32.7,64.77,54.3],"lightrail_desk":[0,33.73,100,66.44],"lightrail_mob":[0.0,32.7,64.77,54.3],"sanying_desk":[0,33.73,100,66.44],"sanying_mob":[0.0,32.7,64.77,54.3],"wenhu_desk":[0,33.76,100,66.44],"wenhu_mob":[0.0,32.7,64.77,54.32]},"travel":{"edges":[["A1","A2",300],["A2","A3",240],["A3","A4",240],["A4","A5",60],["A5","A6",180],["A6","A7",360],["A7","A8",240],["A8","A9",360],["BL01","BL02",180],["BL02","BL03",95],["BL03","BL04",106],["BL04","BL05",142],["BL05","BL06",102],["BL06","BL07",67],["BL07","BL08",107],["BL08","BL09",77],["BL09","BL10",192],["BL10","BL11",110],["BL11","BL12",120],["BL12","BL13",66],["BL13","BL14",81],["BL14","BL15",90],["BL15","BL16",65],["BL16","BL17",71],["BL17","BL18",77],["BL18","BL19",87],["BL19","BL20",76],["BL20","BL21",107],["BL21","BL22",109],["BL22","BL23",112],["BR01","BR02",67],["BR02","BR03",47],["BR03","BR04",99],["BR04","BR05",106],["BR05","BR06",141],["BR06","BR07",72],["BR07","BR08",122],["BR08","BR09",69],["BR09","BR10",67],["BR10","BR11",86],["BR11","BR12",66],["BR12","BR13",162],["BR13","BR14",172],["BR14","BR15",104],["BR15","BR16",110],["BR16","BR17",65],["BR17","BR18",72],["BR18","BR19",78],["BR19","BR20",71],["BR20","BR21",121],["BR21","BR22",78],["BR22","BR23",85],["BR23","BR24",78],["G01","G02",111],["G02","G03",81],["G03","G03A",203],["G03","G04",78],["G04","G05",92],["G05","G06",89],["G06","G07",122],["G07","G08",79],["G08","G09",85],["G09","G10",87],["G10","G11",76],["G11","G12",83],["G12","G13",86],["G13","G14",116],["G14","G15",106],["G15","G16",92],["G16","G17",84],["G17","G18",102],["G18","G19",138],["K01","K02",60],["K02","K03",180],["K03","K04",120],["K04","K05",120],["K05","K06",240],["K06","K07",120],["K07","K08",180],["K08","K09",240],["LB01","LB02",120],["LB02","LB03",180],["LB03","LB04",120],["LB04","LB05",180],["LB05","LB06",180],["LB06","LB07",180],["LB07","LB08",300],["LB08","LB09",120],["LB09","LB10",120],["LB10","LB11",240],["LB11","LB12",180],["O01","O02",97],["O02","O03",90],["O03","O04",103],["O04","O05",187],["O05","O06",208],["O06","O07",136],["O07","O08",102],["O08","O09",78],["O09","O10",96],["O10","O11",72],["O11","O12",72],["O12","O13",127],["O12","O50",151],["O13","O14",97],["O14","O15",84],["O15","O16",142],["O16","O17",108],["O17","O18",94],["O18","O19",137],["O19","O20",113],["O20","O21",168],["O50","O51",107],["O51","O52",82],["O52","O53",92],["O53","O54",111],["R01","R02",150],["R02","R03",69],["R03","R04",83],["R04","R05",90],["R05","R06",74],["R06","R07",75],["R07","R08",175],["R08","R09",95],["R09","R10",67],["R10","R11",68],["R11","R12",62],["R12","R13",60],["R13","R14",90],["R14","R15",114],["R15","R16",101],["R16","R17",94],["R17","R18",79],["R18","R19",63],["R19","R20",109],["R20","R21",75],["R21","R22",91],["R22","R22A",157],["R22","R23",135],["R23","R24",117],["R24","R25",80],["R25","R26",150],["R26","R27",142],["R27","R28",175],["V01","V02",120],["V02","V03",120],["V03","V04",120],["V04","V05",120],["V05","V06",180],["V06","V07",120],["V07","V08",120],["V08","V09",180],["V09","V10",180],["V09","V28",180],["V10","V11",180],["V26","V27",180],["V27","V28",240],["Y07","Y08",145],["Y08","Y09",111],["Y09","Y10",79],["Y10","Y11",84],["Y11","Y12",194],["Y12","Y13",104],["Y13","Y14",72],["Y14","Y15",111],["Y15","Y16",153],["Y16","Y17",191],["Y17","Y18",143],["Y18","Y19",95],["Y19","Y20",135]],"dwell":{"R28":0,"R27":27,"R26":27,"R25":27,"R24":27,"R23":27,"R22":27,"R21":27,"R20":27,"R19":27,"R18":27,"R17":27,"R16":27,"R15":27,"R14":27,"R13":30,"R12":30,"R11":30,"R10":35,"R09":27,"R08":30,"R07":30,"R06":27,"R05":30,"R04":27,"R03":27,"R02":27,"G19":0,"G18":27,"G17":27,"G16":33,"G15":35,"G14":35,"G13":28,"G12":34,"G11":27,"G10":38,"G09":33,"G08":30,"G07":29,"G06":27,"G05":27,"G04":27,"G03":24,"G02":25,"BL23":0,"BL22":24,"BL21":25,"BL20":29,"BL19":25,"BL18":28,"BL17":28,"BL16":28,"BL15":40,"BL14":40,"BL13":25,"BL12":42,"BL11":35,"BL10":29,"BL09":28,"BL08":28,"BL07":28,"BL06":28,"BL05":26,"BL04":26,"BL03":26,"BL02":28,"BR24":0,"BR23":25,"BR22":25,"BR21":25,"BR20":25,"BR19":25,"BR18":25,"BR17":25,"BR16":25,"BR15":25,"BR14":25,"BR13":30,"BR12":30,"BR11":35,"BR10":45,"BR09":35,"BR08":25,"BR07":25,"BR06":25,"BR05":25,"BR04":25,"BR03":25,"BR02":25,"O54":0,"O53":25,"O52":25,"O51":25,"O50":25,"O12":26,"O11":33,"O10":30,"O09":30,"O08":30,"O07":38,"O06":33,"O05":33,"O04":29,"O03":29,"O02":28,"O21":0,"O20":25,"O19":25,"O18":25,"O17":25,"O16":25,"O15":25,"O14":25,"O13":25,"Y20":0,"Y19":23,"Y18":35,"Y17":25,"Y16":40,"Y15":25,"Y14":25,"Y13":25,"Y12":25,"Y11":35,"Y10":25,"Y09":23,"Y08":23},"walks":[["G14","R11",180],["G10","R08",120],["BR11","G16",300],["BL23","BR24",300],["G09","O05",120],["BL12","R10",240],["BR09","R05",300],["BL15","BR10",300],["BL14","O07",120],["O02","Y11",360],["O06","R07",120],["G15","O08",120],["BL07","Y16",660],["O11","R13",180],["BL11","G12",120],["O17","Y18",360],["BL08","Y17",540]],"unknown":[["A2","O15"],["K09","Y08"],["A1","BL12"],["A1","R10"],["G04","Y07"],["A3","Y20"],["R27","V01"],["BL01","LB01"]],"junction":[["R21","R22","R22A",180],["R23","R22","R22A",180],["G02","G03","G03A",180],["G04","G03","G03A",180],["O13","O12","O50",60]],"alias":{"BL01":["LB01"]}}};
+const PW = 1600, PH = 900;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("zh-TW");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = () => innerWidth <= 720;
+const LINES = Object.fromEntries(DATA.lines.map(l => [l.id, l]));
+const LINE_COLORS = Object.fromEntries(DATA.lines.map(l => [l.id, l.color]));
+const LINE_NAMES = Object.fromEntries(DATA.lines.map(l => [l.id, l.name]));
+const prefixOf = ref => ref.replace(/\d.*$/, "");
+const st = DATA.stations;
+const byRef = {}; st.forEach(s => s.refs.forEach(r => byRef[r] = s));
+const ENV = DATA.env;
+const vp = $("vp");
+
+let salary = 45000, ratio = "30";
+const budget = () => ratio === "third" ? salary/3 : salary*(+ratio)/100;
+const need = m => ratio === "third" ? Math.ceil(m*3) : Math.ceil(m*100/(+ratio));
+const affordable = s => !!s.median && s.median <= budget() + 1e-6;
+
+/* 月薪改變時通知地圖與車廂 */
+const salaryListeners = [];
+const slider = $("slider"), input = $("salaryInput");
+function applySalary(animate = true){
+  slider.style.setProperty("--fill", ((Math.min(Math.max(salary,20000),150000)-20000)/130000*100)+"%");
+  $("budget").textContent = fmt(budget());
+  salaryListeners.forEach(f => f(animate));
+}
+slider.addEventListener("input", () => { salary = +slider.value; input.value = fmt(salary); applySalary(); });
+input.addEventListener("change", () => {
+  const v = Math.round(parseFloat(input.value.replace(/[^\d.]/g, "")));   // 千分位逗號去掉；小數點不吃掉（45000.5 → 45,001）
+  if (Number.isFinite(v) && v > 0){ salary = Math.min(Math.max(v, 1000), 1000000); slider.value = Math.min(Math.max(salary,20000),150000); }
+  input.value = fmt(salary); applySalary();
+});
+input.addEventListener("focus", () => input.select());
+document.querySelectorAll(".pills button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".pills button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ratio = b.dataset.r; applySalary();
+});
+
+/* 站卡內容（地圖與車廂共用） */
+function ticketHTML(s, kicker){
+  const lines = s.lines.replaceAll("／", " · ");
+  const top = `<button class="close" aria-label="關閉">×</button><div class="top"><span>${kicker}</span><span>${s.refs.join(" · ")}</span></div><h3>${s.name}</h3><div class="lines">${lines}</div>`;
+  if (!s.median) return top + `<p class="rent" style="font-size:20px">目前沒有資料</p><p class="sample">站點 800 公尺內沒有可計算的套房租約。</p>`;
+  const ok = affordable(s), warn = s.n_bld < 5 ? `<span class="warn">樣本偏少</span>` : "";
+  return top + `<div class="rent">${fmt(s.median)} <small>元／月</small></div><div class="range">套房月租中位數；多數落在 <span class="nw">${fmt(s.q1)}–${fmt(s.q3)} 元</span></div>
+    <dl><dt>需要的月薪</dt><dd class="need nw">${fmt(need(s.median))} 元</dd></dl>
+    <div class="verdict" style="color:${ok ? '#b5562c' : '#4c5a7a'}">${ok ? "你的月薪租得起這一站" : `月薪還差 <span class="nw">${fmt(need(s.median) - salary)} 元</span>`}</div>
+    <p class="sample">樣本：${fmt(s.n_bld)} 棟建物、${fmt(s.n_raw)} 筆租約，<span class="nw">其中 ${(s.social_share*100).toFixed(1)}%</span> 為<span class="nw">社宅包租代管</span>${warn}</p>`;
+}
+
+/* ===== 俯瞰地圖（沿用 D1） ===== */
+let selected = null;
+let view = {s:1, tx:0, ty:0};
+let stageOn = false;
+
+/* ---------- 路線 ---------- */
+(function drawLines(){
+  const svg = $("lines"); let h = "";
+  for (const sg of DATA.segments){
+    const [[x1,y1],[x2,y2]] = sg.pts, c = LINE_COLORS[sg.line] || "#aaa";
+    const d = `M${x1*PW},${y1*PH}L${x2*PW},${y2*PH}`;
+    const dash = sg.dashed ? ' stroke-dasharray="4 5"' : "";
+    h += `<path d="${d}" stroke="${c}" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"${dash}/>`;
+    h += `<path d="${d}" stroke="${c}" stroke-opacity=".9" stroke-width="2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"${dash}/>`;
+    h += `<path class="seglit" data-a="${sg.a}" data-b="${sg.b}" d="${d}" stroke="#ffd690" stroke-opacity="0" stroke-width="3.2" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" style="transition:stroke-opacity .6s"${dash}/>`;
+  }
+  h += `<circle id="train" class="train" r="0" cx="0" cy="0"/>`;
+  svg.innerHTML = h;
+})();
+const segLit = [...document.querySelectorAll(".seglit")];
+
+/* ---------- 站點（畫在螢幕座標，縮放時大小不變） ---------- */
+const dotLayer = $("dotLayer"), lblLayer = $("lblLayer");
+st.forEach((s,i) => {
+  const g = document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","st" + (s.median ? "" : " nodata"));
+  g.innerHTML = `<g class="pop"><circle class="halo" r="15"/><circle class="core" r="${s.median ? 3.6 : 2.2}"/></g><circle class="hit" r="11"/>`;
+  dotLayer.appendChild(g); s.el = g;
+  const t = document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("class","lbl"); t.textContent = s.name; lblLayer.appendChild(t); s.lbl = t;
+  s.rank = i;
+});
+function screenOf(s){ return [s.x*PW*view.s + view.tx, s.y*PH*view.s + view.ty]; }
+function render(){
+  $("world").style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
+  for (const s of st){
+    const [x,y] = screenOf(s);
+    s.sx = x; s.sy = y;
+    s.el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+  }
+  placeLabels();
+  if (selected) placeTicket();
+}
+/* 站名：點亮的站才顯示；其他站只在滑過或點選時顯示。
+   標籤互相重疊時依優先序略過：選取＞滑過＞轉乘站＞租金低。 */
+function labelW(s){
+  if (s.lw) return s.lw;
+  const m = s.lbl.getComputedTextLength();
+  return m > 0 ? (s.lw = m + 3) : [...s.name].reduce((w,c)=> w + (c.charCodeAt(0) > 255 ? 12.5 : 7), 4);
+}
+document.fonts && document.fonts.ready.then(() => { st.forEach(s => s.lw = 0); render(); });
+function placeLabels(){
+  const [W,H] = size(), o0 = vp.getBoundingClientRect();
+  // 介面元素也當障礙：站名不壓到 Logo、標題、月薪卡、按鈕、邊緣提示、站卡
+  const boxes = [...document.querySelectorAll(".logo, .headline, .legend, .tools button, .helpbtn, .card, .ticket.on")]
+    .map(el => el.getBoundingClientRect())
+    .filter(r => r.width && r.height)
+    .map(r => [r.left-o0.left-4, r.top-o0.top-2, r.right-o0.left+4, r.bottom-o0.top+2]);
+  const want = st.filter(s => s === selected || s.hover || s.el.classList.contains("lit"));
+  want.sort((a,b) => (b===selected)-(a===selected) || (b.hover?1:0)-(a.hover?1:0)
+    || b.refs.length - a.refs.length || a.median - b.median);
+  const hit = r => boxes.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+  const shown = new Set();
+  for (const s of want){
+    const x = s.sx, y = s.sy, w = labelW(s);
+    if (x < -40 || x > W+40 || y < -20 || y > H+20) continue;
+    const force = s === selected || s.hover;
+    // 先試右邊，再試左邊
+    const opts = [[x+8, y-12, x+8+w, y+5, "start", x+8], [x-8-w, y-12, x-8, y+5, "end", x-8]];
+    const inView = r => r[0] >= 2 && r[2] <= W-2 && r[1] >= 2 && r[3] <= H-2;
+    const o = opts.find(r => inView(r) && !hit(r)) || (force ? (opts.find(inView) || opts[0]) : null);
+    if (!o) continue;
+    boxes.push(o); shown.add(s);
+    s.lbl.setAttribute("x", o[5].toFixed(1)); s.lbl.setAttribute("y", (y+4).toFixed(1));
+    s.lbl.setAttribute("text-anchor", o[4]);
+  }
+  for (const s of st) s.lbl.classList.toggle("on", shown.has(s));
+}
+/* 滑鼠：找離游標最近的站（密集區光暈會重疊，不能靠 mouseenter） */
+let hovered = null;
+function setHover(s){
+  if (s === hovered) return;
+  if (hovered) hovered.hover = false;
+  hovered = s; if (s) s.hover = true;
+  stage.style.cursor = s ? "pointer" : "";
+  render();
+}
+
+
+/* ---------- 視角 ---------- */
+function size(){ return [vp.clientWidth, vp.clientHeight]; }
+function fitBox(x0,y0,x1,y1, pad){
+  const [W,H] = size();
+  const p = pad || {l:40,r:40,t:40,b:40};
+  const s = Math.min((W-p.l-p.r)/((x1-x0)*PW), (H-p.t-p.b)/((y1-y0)*PH));
+  const cx = (x0+x1)/2*PW, cy = (y0+y1)/2*PH;
+  return {s, tx: p.l + (W-p.l-p.r)/2 - cx*s, ty: p.t + (H-p.t-p.b)/2 - cy*s};
+}
+function coverView(){ const [W,H] = size(); const s = Math.max(W/PW, H/PH); return {s, tx:(W-PW*s)/2 + (mobile()?0:0), ty:(H-PH*s)/2}; }
+function homeView(){
+  if (!mobile()) return coverView();
+  const tpe = byRef["BL12"];                       // 手機預設：台北車站一帶
+  const [W,H] = size(); const s = (H*0.95)/PH*1.15;
+  return {s, tx: W/2 - tpe.x*PW*s, ty: (H-250)/2 + 60 - tpe.y*PH*s};
+}
+function allView(){
+  const xs = st.map(s=>s.x), ys = st.map(s=>s.y);
+  const pad = mobile() ? {l:16,r:16,t:110,b:230} : {l:420,r:60,t:60,b:60};
+  return fitBox(Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys), pad);
+}
+function clampView(v){
+  const [W,H] = size(); const minS = Math.min(allView().s, coverView().s);
+  const s = Math.min(Math.max(v.s, minS), 7);
+  const k = s / v.s, mw = PW*s, mh = PH*s;
+  let tx = v.tx, ty = v.ty;
+  if (k !== 1){ tx = W/2 - (W/2 - v.tx)*k; ty = H/2 - (H/2 - v.ty)*k; }
+  // 地圖比畫面大：邊緣不能拉進畫面（不露空白）；比畫面小：整張留在畫面內
+  const fit = (t, m, V) => m >= V ? Math.min(Math.max(t, V - m), 0) : Math.min(Math.max(t, 0), V - m);
+  return {s, tx: fit(tx, mw, W), ty: fit(ty, mh, H)};
+}
+let flying = null;
+const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+function flyTo(target, ms=900, ease=easeInOut){
+  if (reduce) { view = clampView(target); render(); return; }
+  const from = {...view}, t0 = performance.now();
+  cancelAnimationFrame(flying);
+  const [W,H] = size();
+  // 以畫面中心對應的地圖點與對數縮放做插值，飛行感較自然
+  const c0 = [(W/2-from.tx)/from.s, (H/2-from.ty)/from.s], c1 = [(W/2-target.tx)/target.s, (H/2-target.ty)/target.s];
+  const step = now => {
+    let t = ease(Math.min(1,(now-t0)/ms));
+    const s = Math.exp(Math.log(from.s)+(Math.log(target.s)-Math.log(from.s))*t);
+    const cx = c0[0]+(c1[0]-c0[0])*t, cy = c0[1]+(c1[1]-c0[1])*t;
+    view = {s, tx: W/2 - cx*s, ty: H/2 - cy*s}; render();
+    if (t < 1) flying = requestAnimationFrame(step);
+  };
+  flying = requestAnimationFrame(step);
+}
+function zoomAt(k, px, py){
+  const [W,H] = size(); px ??= W/2; py ??= H/2;
+  const s = view.s*k;
+  flyTo(clampView({s, tx: px - (px-view.tx)*k, ty: py - (py-view.ty)*k}), 350);
+}
+$("zin").onclick = () => zoomAt(1.6); $("zout").onclick = () => zoomAt(1/1.6);
+$("zall").onclick = () => { closeTicket(); flyTo(clampView(allView())); };
+
+/* 拖曳與雙指縮放 */
+const stage = $("stage"); const ptrs = new Map(); let pinch0 = null, moved = 0;
+if (matchMedia("(pointer:fine)").matches){
+  stage.addEventListener("pointermove", e => { if (!ptrs.size) setHover(stationAt(e.clientX, e.clientY)); });
+  stage.addEventListener("pointerleave", () => setHover(null));
+}
+stage.addEventListener("pointerdown", e => { if (!stageOn) return; downAt = [e.clientX,e.clientY]; stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,[e.clientX,e.clientY]); moved = 0; stage.classList.add("dragging"); cancelAnimationFrame(flying);
+  if (ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch0 = {d:Math.hypot(a[0]-b[0],a[1]-b[1]), v:{...view}, m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}; } });
+stage.addEventListener("pointermove", e => { if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId); const dx = e.clientX-p[0], dy = e.clientY-p[1]; ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if (ptrs.size===2 && pinch0){ const [a,b]=[...ptrs.values()]; const k = Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0.d; const m = pinch0.m;
+    view = clampView({s:pinch0.v.s*k, tx:m[0]-(m[0]-pinch0.v.tx)*k, ty:m[1]-(m[1]-pinch0.v.ty)*k}); }
+  else {
+    moved += Math.abs(dx)+Math.abs(dy);
+    // 手機單指：交給瀏覽器捲頁（touch-action:pan-y），不拖地圖；橫向拖了一段就提示用兩指
+    if (e.pointerType === "touch" && mobile()){ panX += Math.abs(dx); if (panX > 28) showPanHint(); return; }
+    view = clampView({s:view.s, tx:view.tx+dx, ty:view.ty+dy});
+  }
+  render(); });
+let panX = 0, panHintTm = 0;
+stage.addEventListener("pointerdown", () => { panX = 0; });
+function showPanHint(){
+  const h = $("panHint"); if (!h || h.classList.contains("on")) return;
+  h.classList.add("on"); clearTimeout(panHintTm); panHintTm = setTimeout(() => h.classList.remove("on"), 1600);
+}
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size<2) pinch0=null; if (!ptrs.size) stage.classList.remove("dragging"); };
+stage.addEventListener("pointerup", endPtr); stage.addEventListener("pointercancel", endPtr);
+let downAt = null;
+function stationAt(x, y){
+  let best = null, bd = mobile() ? 22 : 14;
+  for (const s of st){ const [sx,sy] = screenOf(s); const d = Math.hypot(sx-x, sy-y); if (d < bd){ bd = d; best = s; } }
+  return best;
+}
+stage.addEventListener("pointerup", e => {
+  if (!downAt || moved >= 6 || ptrs.size) { downAt = null; return; }
+  const hit = stationAt(e.clientX, e.clientY); downAt = null;
+  if (hit) select(hit, true); else closeTicket();
+});
+stage.addEventListener("dblclick", e => zoomAt(1.8, e.clientX, e.clientY));
+
+/* ---------- 月薪改變：地圖點燈 ---------- */
+let shownCount = 0;
+function mapSalary(animate = true){
+  const b = budget();
+  let n = 0, delayIdx = 0;
+  const order = st.filter(s=>s.median).sort((a,c)=>a.median-c.median);
+  for (const s of order){
+    const lit = s.median <= b + 1e-6, was = s.el.classList.contains("lit");
+    if (lit) n++;
+    if (!lit){ clearTimeout(s.tm); s.pending = false; }
+    if (lit && !was && s.tm && s.pending) continue;   // 已排程點亮，不重排
+    if (lit !== was){
+      if (lit && animate && !reduce){
+        const d = Math.min(delayIdx++*28, 900);
+        clearTimeout(s.tm); s.pending = true; s.tm = setTimeout(()=>{ s.pending = false; s.el.classList.add("lit","just"); setTimeout(()=>s.el.classList.remove("just"),750); render(); }, d);
+      } else { clearTimeout(s.tm); s.pending = false; s.el.classList.toggle("lit", lit); }
+    }
+  }
+  for (const p of segLit){
+    const a = byRef[p.dataset.a], c = byRef[p.dataset.b];
+    const on = a.median && c.median && a.median <= b && c.median <= b;
+    p.setAttribute("stroke-opacity", on ? ".95" : "0");
+  }
+  tweenCount(n); render();
+  if (selected) fillTicket(selected);
+  pickTrainLine();
+}
+salaryListeners.push(a => { if (mapReady) mapSalary(a); });
+let mapReady = false;
+let countRaf = 0;
+function tweenCount(n){
+  const el = $("count"), from = +el.textContent || shownCount, t0 = performance.now();
+  shownCount = n;
+  cancelAnimationFrame(countRaf);   // 連續拖動時取消前一段動畫，數字不跳
+  if (reduce){ el.textContent = n; return; }
+  const step = now => { const t = Math.min(1,(now-t0)/500); el.textContent = Math.round(from+(n-from)*t); if (t<1) countRaf = requestAnimationFrame(step); };
+  countRaf = requestAnimationFrame(step);
+}
+/* ---------- 站卡 ---------- */
+const ticket = $("ticket");
+function fillTicket(s){
+  ticket.innerHTML = ticketHTML(s, "STATION") + goButtonHTML(s);
+  ticket.querySelector(".close").onclick = e => { e.stopPropagation(); closeTicket(); };
+  $("goIn").onclick = e => { e.stopPropagation(); enterCommute(s); };
+}
+function placeTicket(){
+  if (mobile()) return;
+  const [W,H] = size(); const [x,y] = screenOf(selected);
+  const w = ticket.offsetWidth || 276, h = ticket.offsetHeight || 300;
+  let left = x + 26, top = y - 70;
+  if (left + w > W - 20) left = x - w - 26;
+  top = Math.min(Math.max(top, 20), H - h - 20);
+  ticket.style.left = left+"px"; ticket.style.top = top+"px";
+}
+function select(s, fly){
+  if (selected) selected.el.classList.remove("sel");
+  selected = s; s.el.classList.add("sel"); fillTicket(s); ticket.classList.add("on"); ticketOpenedAt = performance.now();
+  if (fly){
+    const [W,H] = size(); const s2 = Math.max(view.s, mobile()? 2.4 : 2.6);
+    const ox = mobile() ? W/2 : W*0.55, oy = mobile() ? 230 : H/2;
+    flyTo(clampView({s:s2, tx: ox - s.x*PW*s2, ty: oy - s.y*PH*s2}));
+  } else render();
+}
+/* 手機點站：站卡在手指放開時打開，瀏覽器隨後補發的 click 會落在剛出現的站卡（常常正好是 ×）上。
+   打開後 0.4 秒內落在站卡上的 click 一律吞掉。 */
+let ticketOpenedAt = -1e9;
+ticket.addEventListener("click", e => { if (performance.now() - ticketOpenedAt < 400){ e.stopPropagation(); e.preventDefault(); } }, true);
+function closeTicket(){ if (!selected) return; selected.el.classList.remove("sel"); selected = null; ticket.classList.remove("on"); render(); }
+
+/* 畫面外提示膠囊已拿掉（2026-12-10 使用者：站其實看得到還跳出來，沒必要）；看全圖與「你點亮了 N 站」已足夠 */
+
+/* ---------- 列車：沿亮起來最多的那條線來回跑 ---------- */
+let trainPath = null, trainT = 0;
+function chainOf(prefix){
+  const segs = DATA.segments.filter(s=>s.line===prefix && !s.dashed);
+  const adj = {}; segs.forEach(s=>{(adj[s.a]||=[]).push(s.b);(adj[s.b]||=[]).push(s.a);});
+  const ends = Object.keys(adj).filter(k=>adj[k].length===1);
+  let cur = ends[0]; if (!cur) return null; const seen = new Set([cur]), path=[cur];
+  while (true){ const nx = (adj[cur]||[]).find(n=>!seen.has(n)); if (!nx) break; seen.add(nx); path.push(nx); cur = nx; }
+  return path.map(r=>[byRef[r].x*PW, byRef[r].y*PH]);
+}
+function pickTrainLine(){
+  const b = budget(); let best=null, bestN=-1;
+  for (const p of Object.keys(LINE_COLORS)){
+    const n = st.filter(s=>s.median && s.median<=b && s.refs.some(r=>r.replace(/\d.*$/,"")===p)).length;
+    if (n>bestN){ bestN=n; best=p; }
+  }
+  const pts = chainOf(best); if (!pts) return;
+  const lens=[0]; for (let i=1;i<pts.length;i++) lens.push(lens[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  trainPath = {pts,lens,total:lens.at(-1)};
+}
+function trainLoop(now){
+  if (trainPath && stageOn && !document.hidden){
+    const period = trainPath.total*90; const ph = (now % (2*period))/period; const d = (ph<1?ph:2-ph)*trainPath.total;
+    let i = trainPath.lens.findIndex(l=>l>=d); if (i<1) i=1;
+    const [a,b] = [trainPath.pts[i-1], trainPath.pts[i]], seg = trainPath.lens[i]-trainPath.lens[i-1] || 1, t = (d-trainPath.lens[i-1])/seg;
+    const tr = $("train"); tr.setAttribute("cx", a[0]+(b[0]-a[0])*t); tr.setAttribute("cy", a[1]+(b[1]-a[1])*t); tr.setAttribute("r", 3.2/Math.sqrt(view.s));
+  }
+  requestAnimationFrame(trainLoop);
+}
+if (!reduce) requestAnimationFrame(trainLoop);
+
+/* ---------- 排行（桌機、手機都有；2026-12-10 使用者同意，參考日本版的排名） ----------
+   依套房月租中位數排序；名次是全部有資料站中的名次（篩路線時不重排，方便比較）。
+   點一列：關閉排行、地圖飛到那站並開站卡。 */
+const LINE_ORDER = ["R","BL","G","O","BR","Y","A","V","K","LB"];
+const linesOf = s => LINE_ORDER.filter(p => s.refs.some(r => r.replace(/\d.*$/,"") === p));
+const rankState = {desc: false, line: "", lit: false};
+const ranked = () => st.filter(s => s.median).sort((a, c) => a.median - c.median || a.name.localeCompare(c.name, "zh-Hant"));
+function rankRows(){
+  const b = budget(), order = ranked(), pos = new Map(order.map((s, i) => [s, i + 1]));
+  let rows = rankState.desc ? order.slice().reverse() : order;
+  if (rankState.line) rows = rows.filter(s => linesOf(s).includes(rankState.line));
+  if (rankState.lit) rows = rows.filter(s => s.median <= b + 1e-6);
+  const none = rankState.lit ? [] : st.filter(s => !s.median && (!rankState.line || linesOf(s).includes(rankState.line)));
+  const dots = s => linesOf(s).map(p => `<i style="background:${LINE_COLORS[p]}" title="${LINE_NAMES[p]}"></i>`).join("");
+  let h = rows.map(s => { const lit = s.median <= b + 1e-6;
+    return `<button class="row${lit ? " lit" : ""}" data-i="${s.rank}"><span class="no">${pos.get(s)}</span><span class="ldots">${dots(s)}</span>`
+      + `<span class="n">${s.name}${s.n_bld < 5 ? `<em>樣本偏少</em>` : ""}</span>`
+      + `<span class="r"><b>${fmt(s.median)}</b> 元<small class="nw">月薪 ${fmt(need(s.median))}</small></span></button>`; }).join("");
+  if (!rows.length) h = `<p class="empty">${rankState.lit ? "這個月薪還沒有租得起的站" : "沒有符合的站"}</p>`;
+  h += none.map(s => `<button class="row none" data-i="${s.rank}"><span class="no">—</span><span class="ldots">${dots(s)}</span><span class="n">${s.name}</span><span class="r">目前沒有資料</span></button>`).join("");
+  return h;
+}
+function openRank(){
+  const panel = $("listPanel"), b = budget();
+  const opts = LINE_ORDER.map(p => `<option value="${p}"${rankState.line === p ? " selected" : ""}>${LINE_NAMES[p]}</option>`).join("");
+  panel.innerHTML = `<div class="rk-head"><button class="x" id="listClose">關閉</button><h2>租金排行</h2>
+    <p class="rk-sub"><span class="nw">月薪 ${fmt(salary)} 元</span>、<span class="nw">房租預算 ${fmt(b)} 元</span>。<span class="nw">● 租得起</span>　<span class="nw">○ 超過預算</span></p>
+    <div class="rk-ctl"><button id="rkSort" aria-pressed="${rankState.desc}">${rankState.desc ? "由貴到便宜" : "由便宜到貴"} ⇅</button>
+    <select id="rkLine" aria-label="路線"><option value="">全部路線</option>${opts}</select>
+    <label><input type="checkbox" id="rkLit"${rankState.lit ? " checked" : ""}>只看租得起</label></div></div>
+    <div class="rk-list" id="rkList">${rankRows()}</div>
+    <p class="rk-note">套房月租中位數；名次是 ${ranked().length} 個有資料站的排名。不到 5 棟建物的站標「樣本偏少」。</p>`;
+  panel.classList.add("on"); panel.setAttribute("aria-hidden", "false");
+  const close = () => { panel.classList.remove("on"); panel.setAttribute("aria-hidden", "true"); };
+  const redraw = () => { $("rkList").innerHTML = rankRows(); bindRows(); };
+  const bindRows = () => panel.querySelectorAll(".row").forEach(r => r.onclick = () => { close(); select(st[+r.dataset.i], true); });
+  $("listClose").onclick = close;
+  $("rkSort").onclick = () => { rankState.desc = !rankState.desc; $("rkSort").textContent = (rankState.desc ? "由貴到便宜" : "由便宜到貴") + " ⇅"; $("rkSort").setAttribute("aria-pressed", rankState.desc); redraw(); $("rkList").scrollTop = 0; };
+  $("rkLine").onchange = e => { rankState.line = e.target.value; redraw(); };
+  $("rkLit").onchange = e => { rankState.lit = e.target.checked; redraw(); };
+  bindRows();
+}
+$("listBtn").onclick = openRank;
+/* 資料來源與計算方式：右上角「？」打開，和排行同一種面板 */
+const methodPanel = $("methodPanel");
+const toggleMethod = on => { methodPanel.classList.toggle("on", on); methodPanel.setAttribute("aria-hidden", String(!on)); };
+$("helpBtn").onclick = () => toggleMethod(true);
+$("methodClose").onclick = () => toggleMethod(false);
+addEventListener("keydown", e => { if (e.key !== "Escape") return;
+  if ($("listPanel").classList.contains("on")) $("listClose").click();
+  if (methodPanel.classList.contains("on")) toggleMethod(false); });
+
+/* ===== 車廂（沿用 D2）：點站俯衝進來，同線點燈條移動，轉乘站換線，路網圖回地圖 ===== */
+let line = "R", here = "R28", carTicketRef = null, inCar = false;
+const isLit = r => affordable(byRef[r]);
+function lineRefs(l){ return [...l.main, ...l.branches.flatMap(b => b.refs)]; }
+const A2 = "assets/";
+
+/* ---------- 版面：車廂圖蓋滿畫面，其餘元素依車窗位置擺放 ---------- */
+let carKey = null;
+function carLayout(){
+  const m = mobile(), key = `${LINES[line].car}_${m ? "mob" : "desk"}`, ar = m ? 9/16 : 16/9;
+  const W = innerWidth, H = vp.clientHeight;
+  let w = W, h = W/ar; if (h < H){ h = H; w = H*ar; }
+  const f = $("frame"); f.style.width = w+"px"; f.style.height = h+"px";
+  if (key !== carKey){ carKey = key; $("carimg").src = `assets/cars/${key}.webp`; }
+  const box = DATA.win[key], pad = 1.2;
+  Object.assign($("scenery").style, {left:(box[0]-pad)+"%", top:(box[1]-pad)+"%", width:(box[2]-box[0]+2*pad)+"%", height:(box[3]-box[1]+2*pad)+"%"});
+  Object.assign($("glass").style, {left:box[0]+"%", top:box[1]+"%", width:(box[2]-box[0])+"%", height:(box[3]-box[1])+"%"});
+  const p = $("panel"), hl = $("carHeadline"), nm = $("netmap");
+  if (m){
+    // 車廂圖左右會被裁掉，顯示板貼齊可見畫面右緣：上方路網圖、下方直式路線燈條，同寬對齊，下緣留給月薪卡
+    const off = (w - W)/2, fy = (h - H)/2, pw = 104, left = off + W - pw - 4, nmTop = 58, nmH = 92;
+    const top = nmTop + nmH + 6, cardTop = $("card").getBoundingClientRect().top || H - 100;
+    Object.assign(nm.style, {left:left+"px", top:(fy + nmTop)+"px", width:pw+"px", height:nmH+"px"});
+    Object.assign(p.style, {left:left+"px", top:(fy + top)+"px", width:pw+"px", height:Math.max(160, cardTop - top - 12)+"px"});
+    p.dataset.base = Math.max(160, cardTop - top - 12);
+    Object.assign(hl.style, {left:(off + 16)+"px", top:(fy + 64)+"px", width:"auto", maxWidth:(W - pw - 36)+"px", fontSize:"20px"});
+  } else {
+    // 路線燈條與路網圖並排成一組顯示板，上下緣對齊
+    Object.assign(p.style, {left:"19%", top:"10.5%", width:"49%", height:"19.5%"});
+    Object.assign(nm.style, {left:"68.8%", top:"10.5%", width:"12.2%", height:"19.5%"});
+    // 離車窗內緣留白：窗框約在畫面 18%，標題往內退
+    Object.assign(hl.style, {left:"23%", top:(box[1]+8)+"%", width:"auto", maxWidth:"none", fontSize:"clamp(26px,3vw,44px)"});
+  }
+  drawPanel();
+}
+
+/* ---------- 路線圖燈條 ---------- */
+function stripPos(i, n){ return n === 1 ? 50 : 1.4 + i*(97.2/(n-1)); }
+function sdHTML(r, style){
+  const s = byRef[r], cls = ["sd", isLit(r) ? "lit" : "", s.median ? "" : "nodata", r === here ? "here" : ""].join(" ");
+  return `<button class="${cls}" data-ref="${r}" style="${style}" aria-label="${s.name}"><b></b><span>${s.name}</span></button>`;
+}
+function drawPanel(){
+  const l = LINES[line], p = $("panel"), m = mobile();
+  const all = lineRefs(l), nLit = all.filter(isLit).length, n = l.main.length;
+  let h = `<div class="ttl"><i style="background:${l.color}"></i>${l.name}<small>${all.length} 站・亮燈＝租得起</small></div><div class="strip"><div class="rail" style="background:${l.color}"></div>`;
+  l.main.forEach((r, i) => { const pos = stripPos(i, n); h += sdHTML(r, m ? `top:${pos}%` : `left:${pos}%`); });
+  h += `<div class="train-mark" id="tmark"></div></div>`;
+  for (const b of l.branches){
+    h += `<div class="branch">支線（${byRef[b.from].name}轉）` + b.refs.map(r => sdHTML(r, "")).join("") + `</div>`;
+  }
+  p.innerHTML = h;
+  p.querySelectorAll(".sd").forEach(b => b.onclick = () => travelTo(b.dataset.ref));
+  setHeadline(origin ? commuteHeadline() : `${l.name} ${all.length} 站，<br>你租得起 <b>${nLit}</b> 站`);
+  // 手機直式燈條：支線列放不下時，把主線燈條縮短讓出空間（不然「支線（北投轉）」會被切掉）
+  if (m){
+    const strip = p.querySelector(".strip"), over = p.scrollHeight - p.clientHeight;
+    if (over > 0) strip.style.height = (strip.clientHeight - over - 4) + "px";
+  }
+  placeMark(here);
+}
+/* 窗外標題：每行不換行；太寬就縮小字級，避免斷在站名中間 */
+function setHeadline(html){
+  const hl = $("carHeadline");
+  hl.innerHTML = html.split("<br>").map(t => `<span class="ln">${t}</span>`).join("");
+  hl.style.removeProperty("--fit");
+  const cs = getComputedStyle(hl), padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  const max = (parseFloat(hl.style.maxWidth) || hl.clientWidth || innerWidth) - padX;   // 手機有底色與內距：可用寬度扣掉內距
+  const widest = Math.max(...[...hl.querySelectorAll(".ln")].map(s => s.scrollWidth));
+  if (widest > max) hl.style.setProperty("--fit", Math.max(0.72, max / widest).toFixed(3));
+}
+function markPos(ref){
+  const l = LINES[line], i = l.main.indexOf(ref);
+  if (i >= 0) return stripPos(i, l.main.length);
+  for (const b of l.branches) if (b.refs.includes(ref)) return markPos(b.from);
+  return 0;
+}
+function placeMark(refOrPos){
+  const t = $("tmark"); if (!t) return;
+  const pos = typeof refOrPos === "number" ? refOrPos : markPos(refOrPos);
+  if (mobile()){ t.style.top = pos+"%"; t.style.left = "0"; } else { t.style.left = pos+"%"; t.style.top = "2px"; }
+}
+
+/* ---------- 月台轉乘指標：只在轉乘站、列車停妥時出現 ---------- */
+function renderXfers(){
+  const box = $("xfers"), s = byRef[here];
+  const others = [...new Set(s.refs.map(prefixOf))].filter(p => p !== line && LINES[p]);
+  box.innerHTML = nextButtonHTML() + others.map(p => `<button class="xfer" data-l="${p}" style="--c:${LINE_COLORS[p]}"><i>轉</i>轉乘 ${LINE_NAMES[p]} →</button>`).join("");
+  box.querySelectorAll(".xfer").forEach(b => b.onclick = () => switchLine(b.dataset.l));
+  box.querySelectorAll(".nextbtn").forEach(b => b.onclick = () => travelTo(b.dataset.ref));
+  const hl = $("carHeadline");
+  Object.assign(box.style, {left:hl.style.left, top:(hl.offsetTop + hl.offsetHeight + 14)+"px", maxWidth:mobile() ? hl.style.width : "40%"});
+  box.classList.toggle("off", !!trip || !box.children.length);
+}
+
+/* ---------- 窗外：三層視差，依速度移動 ---------- */
+const SCENES = {city:["city_far","city_mid"], city2:["city_far_no101","city_mid"], river:["river_far","river_mid"], suburb:["sub_far","sub_mid"]};
+let scenesLoaded = false;
+/* 讀者一看到地圖，就趁瀏覽器閒置把窗景與車廂圖解碼好；進車廂時不再臨時解碼大圖（轉場才不會卡） */
+let carPreloaded = false;
+function preloadCar(){
+  if (carPreloaded) return; carPreloaded = true;
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+  idle(() => {
+    loadScenes();
+    const suffix = mobile() ? "_mob" : "_desk";
+    const cars = [...new Set(Object.values(LINES).map(l => l.car))].flatMap(c => Object.keys(DATA.win).filter(k => k.startsWith(c + suffix)));
+    const urls = [...Object.values(SCENES).flat().map(n => `${A2}${n}.webp`), `${A2}near.webp`, ...new Set(cars.map(k => `assets/cars/${k}.webp`))];
+    urls.forEach(u => { const i = new Image(); i.src = u; i.decode?.().catch(() => {}); });
+  });
+}
+function loadScenes(){
+  if (scenesLoaded) return; scenesLoaded = true;
+  document.querySelectorAll(".set").forEach(s => { const [f, m] = SCENES[s.dataset.scene];
+    s.querySelector(".far").style.backgroundImage = `url(${A2}${f}.webp)`; s.querySelector(".mid").style.backgroundImage = `url(${A2}${m}.webp)`; });
+  $("near").style.backgroundImage = `url(${A2}near.webp)`;
+}
+let x = 0, v = 0, scene = null, under = null;
+function setEnv(ref, instant){
+  const e = ENV[ref];
+  if (e.scene !== "tunnel" && e.scene !== scene){
+    scene = e.scene;
+    document.querySelectorAll(".set").forEach(s => s.style.opacity = s.dataset.scene === scene ? 1 : 0);
+  }
+  if (e.under !== under){ under = e.under; $("tunnel").style.opacity = under ? 1 : 0; $("near").style.opacity = under ? 0 : 1; }
+  if (instant){ document.querySelectorAll(".set").forEach(s => s.style.transition = "none"); requestAnimationFrame(() => document.querySelectorAll(".set").forEach(s => s.style.transition = "")); }
+}
+function paintScenery(t){
+  const sway = v === 0 && !reduce ? Math.sin(t/900)*1.2 : 0;
+  document.querySelectorAll(".set").forEach(s => {
+    s.querySelector(".far").style.backgroundPositionX = (-x*0.12)+"px";
+    const mid = s.querySelector(".mid"); mid.style.backgroundPositionX = (-x*0.55)+"px";
+    mid.style.filter = v > 300 ? `blur(${Math.min(5,(v-300)/500)}px)` : "none";
+  });
+  const nr = $("near"); nr.style.backgroundPositionX = (-x*1.5)+"px"; nr.style.filter = v > 150 ? `blur(${Math.min(8,v/350)}px)` : "none";
+  const tn = $("tunnel");
+  tn.querySelector(".lamps").style.backgroundPositionX = (-x*1.6)+"px";
+  tn.querySelector(".wall").style.backgroundPositionX = (-x*1.6)+"px";
+  $("platform").style.backgroundPositionX = (-x*1.6)+"px";
+  $("scenery").style.transform = `translateY(${sway}px)`;
+}
+
+/* ---------- 開車：沿路線從目前站開到目的站 ---------- */
+function graph(l){
+  const adj = {}; const link = (a, b) => { (adj[a] ||= []).push(b); (adj[b] ||= []).push(a); };
+  l.main.forEach((r, i) => { if (i) link(l.main[i-1], r); });
+  l.branches.forEach(b => b.refs.forEach((r, i) => link(i ? b.refs[i-1] : b.from, r)));
+  return adj;
+}
+function pathBetween(a, b, lid = line){
+  const adj = graph(LINES[lid]), prev = {[a]: null}, q = [a];
+  while (q.length){ const c = q.shift(); if (c === b) break; for (const n of adj[c] || []) if (!(n in prev)){ prev[n] = c; q.push(n); } }
+  const path = []; for (let c = b; c != null; c = prev[c]) path.unshift(c); return path;
+}
+let trip = null, lastT = performance.now();
+function travelTo(dest){
+  closeCarTicket();
+  if (dest === here){ openCarTicket(dest); return; }
+  const path = pathBetween(here, dest); if (path.length < 2) return;
+  document.querySelectorAll(".sd.dest").forEach(e => e.classList.remove("dest"));
+  document.querySelector(`.sd[data-ref="${dest}"]`)?.classList.add("dest");
+  $("platform").style.opacity = 0;
+  $("carHeadline").classList.add("moving");   // 行進中標題淡出，到站再顯示新一站
+  const hops = path.length - 1;
+  // 往燈條右邊（手機往下）開，景色往左退；反方向就反過來。支線站與分岔站同位置，比不出來時用預設方向
+  const dir = markPos(dest) < markPos(here) ? -1 : 1;
+  trip = {path, t0: performance.now(), dur: reduce ? 1 : Math.min(1200 + hops*220, 4200), dist: dir*hops*1500, x0: x};
+  $("xfers").classList.add("off");
+}
+function step(now){
+  if (inCar){
+    if (trip){
+      const {path, t0, dur, dist, x0} = trip;
+      const t = Math.min(1, (now - t0)/dur);
+      const e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;          // 起步加速、到站減速
+      const nx = x0 + dist*e; v = (nx - x) / Math.max(1, now - lastT) * 1000; x = nx;
+      const fi = e*(path.length-1), i = Math.round(fi);
+      setEnv(path[Math.min(i, path.length-1)]);
+      const a = markPos(path[Math.floor(fi)]), b = markPos(path[Math.min(Math.ceil(fi), path.length-1)]);
+      placeMark(a + (b-a)*(fi - Math.floor(fi)));
+      if (ENV[path.at(-1)].under && t > .82) $("platform").style.opacity = 1;
+      if (t >= 1){ v = 0; here = path.at(-1); trip = null; arrive(); }
+    } else v = 0;
+    paintScenery(now);
+  }
+  lastT = now;
+  requestAnimationFrame(step);
+}
+function arrive(){
+  $("carHeadline").classList.remove("moving");
+  drawPanel(); setEnv(here);
+  $("platform").style.opacity = ENV[here].under ? 1 : 0;
+  openCarTicket(here); renderXfers();
+}
+
+/* ---------- 車廂站卡 ---------- */
+function openCarTicket(ref){
+  const tk = $("carTicket"); carTicketRef = ref;
+  tk.innerHTML = carTicketHTML(byRef[ref]);
+  tk.querySelector(".close").onclick = closeCarTicket;
+  if (!mobile()){
+    const fr = $("frame").getBoundingClientRect(), box = DATA.win[carKey];
+    tk.style.left = Math.min(innerWidth - 300, fr.left + fr.width*0.79 - 290) + "px";
+    tk.style.top = Math.max(16, fr.top + fr.height*(box[1]/100) + 16) + "px";
+  }
+  tk.classList.add("on"); vp.classList.add("tkopen"); fitPanel();
+  if (!mobile()){   // 加了通勤資訊會變高：往上推到不超出畫面
+    const H = vp.clientHeight, h = tk.offsetHeight;
+    if (tk.offsetTop + h > H - 16) tk.style.top = Math.max(16, H - h - 16) + "px";
+  }
+}
+function closeCarTicket(){ $("carTicket").classList.remove("on"); carTicketRef = null; vp.classList.remove("tkopen"); fitPanel(); }
+/* 手機：車廂站卡從底部升起時，燈條縮到站卡上緣，下段的站才點得到（2026-12-10 使用者回報車廂有站點不到）；關卡恢復 */
+function fitPanel(){
+  if (!mobile() || !inCar) return;
+  const p = $("panel"), tk = $("carTicket"), base = +p.dataset.base || p.offsetHeight;
+  let h = base;
+  if (tk.classList.contains("on")){
+    const tkTop = vp.getBoundingClientRect().bottom - tk.offsetHeight;   // 站卡最終位置（不看滑入動畫中的位置）
+    h = Math.max(140, Math.min(base, tkTop - p.getBoundingClientRect().top - 10));
+  }
+  if (Math.abs(p.offsetHeight - h) > 1){ p.style.height = h + "px"; drawPanel(); }
+}
+
+/* ---------- 換線：留在原站（轉乘），車廂圖跟著換 ---------- */
+function switchLine(id){
+  if (id === line) return;
+  const keep = byRef[here].refs.find(r => prefixOf(r) === id);
+  if (!keep) return;
+  trip = null; closeCarTicket();
+  const swap = () => { line = id; here = keep; carLayout(); setEnv(here, true); arrive(); };
+  if (reduce){ swap(); return; }
+  $("frame").animate([{opacity:1},{opacity:0},{opacity:1}], {duration:700});
+  setTimeout(swap, 350);
+}
+
+/* ---------- 牆上的路網圖（縮圖） ---------- */
+(function drawNetmap(){
+  $("netmapSvg").innerHTML = DATA.segments.map(sg => { const [[x1,y1],[x2,y2]] = sg.pts;
+    return `<path d="M${x1*PW},${y1*PH}L${x2*PW},${y2*PH}" stroke="${LINE_COLORS[sg.line]}" stroke-width="11" stroke-linecap="round" fill="none"/>`; }).join("");
+  const xs = st.map(s => s.x*PW), ys = st.map(s => s.y*PH), p = 30;
+  const x0 = Math.min(...xs)-p, y0 = Math.min(...ys)-p;
+  $("netmapSvg").setAttribute("viewBox", `${x0} ${y0} ${Math.max(...xs)+p-x0} ${Math.max(...ys)+p-y0}`);
+})();
+
+/* ---------- 進出車廂 ---------- */
+function lineFor(s){
+  if (inCar && s.refs.some(r => prefixOf(r) === line)) return line;
+  // 轉乘站：依路線順序（淡水信義、板南、松山新店…）取第一條
+  const order = DATA.lines.map(l => l.id);
+  return s.refs.map(prefixOf).filter(p => LINES[p]).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
+}
+function enterCar(s, forcedLine){
+  line = forcedLine || lineFor(s);
+  const ref = s.refs.find(r => prefixOf(r) === line);
+  closeTicket(); loadScenes();
+  // 先在車廂透明時排好版面、換好車廂圖與窗景（淡入那一刻不再排版、不再載圖，避免卡一下）
+  const prev = (graph(LINES[line])[ref] || [])[0];
+  here = origin ? ref : (prev || ref); x = 0;
+  carLayout(); setEnv(here, true); drawPanel(); $("xfers").classList.add("off");
+  const start = () => {
+    if (origin){
+      // 通勤：停在公司站，片刻後往最近租得起的站開。發車當下再算一次目的站（等待中讀者可能改了月薪）
+      const dest = () => affordable(origin) ? null : nearestOnLine(line);
+      if (dest()) setTimeout(() => { if (inCar && here === ref && !trip){ const n = dest(); if (n) travelTo(n); else arrive(); } }, reduce ? 0 : 450);
+      else arrive();
+      return;
+    }
+    if (prev) travelTo(ref); else arrive();   // 列車從前一站開進來；沒有前一站就停在原站
+  };
+  const show = () => { inCar = true; vp.classList.add("incar"); $("car").setAttribute("aria-hidden", "false"); };
+  if (reduce){ show(); start(); return; }
+  // 轉場：地圖加速衝進站點並逐漸模糊；車廂從站點位置由大縮回原尺寸淡入，像鏡頭降落進車廂
+  const [W, H] = size(), [sx, sy] = screenOf(s), o = vp.getBoundingClientRect();
+  $("car").style.setProperty("--ox", (sx + o.left) + "px"); $("car").style.setProperty("--oy", (sy + o.top) + "px");
+  vp.classList.add("diving");
+  const s2 = Math.min(view.s*4, 9);
+  flyTo({s:s2, tx: W/2 - s.x*PW*s2, ty: H/2 - s.y*PH*s2}, 950, t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2);
+  setTimeout(show, 380);
+  setTimeout(() => { vp.classList.remove("diving"); start(); }, 1150);   // 等車廂縮放結束才開站卡、發車（量位置才準）
+}
+function exitCar(instant){
+  if (!inCar) return;
+  inCar = false; trip = null; closeCarTicket(); origin = null; reach = {}; vp.classList.remove("diving");
+  $("carHeadline").classList.remove("moving");
+  vp.classList.remove("incar"); $("car").setAttribute("aria-hidden", "true");
+  if (instant) return;
+  const s = byRef[here], [W, H] = size(), s0 = 6.5, s1 = mobile() ? 2.4 : 2.6;
+  const ox = mobile() ? W/2 : W*0.55, oy = mobile() ? 230 : H/2;
+  view = clampView({s:s0, tx: W/2 - s.x*PW*s0, ty: H/2 - s.y*PH*s0});
+  userMoved = true; select(s, false);
+  flyTo(clampView({s:s1, tx: ox - s.x*PW*s1, ty: oy - s.y*PH*s1}), 900);
+}
+$("netmap").onclick = () => exitCar();
+addEventListener("keydown", e => { if (e.key === "Escape" && inCar) exitCar(); });
+salaryListeners.push(() => { if (!inCar) return; drawPanel(); if (!trip) renderXfers(); if (carTicketRef) openCarTicket(carTicketRef); });
+requestAnimationFrame(step);
+
+/* ===== 通勤：從公司站出發，往外找最近租得起的站 =====
+   時間＝官方站間行駛秒數＋中途停靠秒數＋公布的轉乘步行時間，不含等車；機捷以普通車計。
+   沒有公布的轉乘（機捷與北捷互轉、三重、新北產業園區、大坪林）：時間取「只用公布轉乘能走通的最快路線」。
+   但若假設未公布的轉乘要走 SLOW 秒（公布值裡最久的，板橋 11 分鐘）都還比較快，代表這個數字明顯繞路偏高，改顯示「時間未公開」。
+   （曾用 0 秒當假設，14,108 組起訖有一半被判未知、784 組是直達；改用 11 分鐘後剩 274 組、沒有直達。） */
+const TRAVEL = DATA.travel;
+const EDGE = {};
+TRAVEL.edges.forEach(([a, b, s]) => { (EDGE[a] ||= {})[b] = s; (EDGE[b] ||= {})[a] = s; });
+const JUNCTION = {};   // "前一站|轉乘站|下一站" → 秒
+TRAVEL.junction.forEach(([p, j, n, s]) => { JUNCTION[`${p}|${j}|${n}`] = s; JUNCTION[`${n}|${j}|${p}`] = s; });
+let origin = null, reach = {};
+
+/* 最短時間。狀態＝(站代碼, 從哪一站搭過來)；剛上車或剛轉乘時「從哪」為空。
+   搭車經過中途站才加停靠秒數；支線轉乘（北投、七張、大橋頭）依官方步行時間加上。
+   unknownCost 為 null 時不走未公布的轉乘，為 0 時當成 0 秒（樂觀下限）。純函式，方便測試。 */
+function shortest(startRefs, unknownCost){
+  const walks = {};
+  const addWalk = (a, b, s) => { (walks[a] ||= []).push([b, s]); (walks[b] ||= []).push([a, s]); };
+  TRAVEL.walks.forEach(([a, b, s]) => addWalk(a, b, s));
+  if (unknownCost !== null) TRAVEL.unknown.forEach(([a, b]) => addWalk(a, b, unknownCost));
+  const best = {}, seen = new Set(), pq = [];
+  const push = (t, ref, from, hops, xfer) => pq.push({t, ref, from, hops, xfer});
+  startRefs.forEach(r => push(0, r, "", 0, 0));
+  while (pq.length){
+    pq.sort((a, b) => a.t - b.t);
+    const c = pq.shift(), key = `${c.ref}|${c.from}`;
+    if (seen.has(key)) continue; seen.add(key);
+    if (!best[c.ref] || c.t < best[c.ref].t) best[c.ref] = {t: c.t, hops: c.hops, xfer: c.xfer};
+    for (const [v, sec] of Object.entries(EDGE[c.ref] || {})){
+      if (v === c.from) continue;
+      const jn = c.from ? JUNCTION[`${c.from}|${c.ref}|${v}`] : undefined;
+      const dwell = c.from && jn === undefined ? (TRAVEL.dwell[c.ref] || 0) : 0;   // 下車換車就不算列車停靠
+      push(c.t + sec + dwell + (jn || 0), v, c.ref, c.hops + 1, c.xfer + (jn !== undefined ? 1 : 0));
+    }
+    for (const [w, sec] of walks[c.ref] || []) push(c.t + sec, w, "", c.hops, c.xfer + 1);
+  }
+  return best;
+}
+const SLOW = Math.max(...TRAVEL.walks.map(w => w[2]));
+/* 地圖沒畫的同站月台（頂埔的三鶯線 LB01）也算這一站的代碼 */
+const withAlias = refs => refs.flatMap(r => [r, ...((TRAVEL.alias || {})[r] || [])]);
+function computeReach(refs){
+  refs = withAlias(refs);
+  const strict = shortest(refs, null), slow = shortest(refs, SLOW), out = {};
+  for (const r in strict) if (!(slow[r].t < strict[r].t)) out[r] = strict[r];
+  return out;
+}
+function stationTime(s){
+  const c = withAlias(s.refs).map(r => reach[r]).filter(Boolean);
+  return c.length ? c.reduce((a, b) => a.t <= b.t ? a : b) : null;
+}
+const minutes = t => Math.max(1, Math.round(t/60));
+
+/* 某條線上，離公司站最近的租得起站：整條線都有時間就比時間，否則比沿線站數 */
+function nearestOnLine(lineId){
+  // 線經過公司站就從公司站算沿線站數；轉到不經過公司站的線，從目前所在站算
+  const l = LINES[lineId], from = origin.refs.find(r => prefixOf(r) === lineId) || (prefixOf(here) === lineId ? here : null);
+  const refs = lineRefs(l).filter(r => isLit(r) && byRef[r] !== origin);
+  if (!refs.length || !from) return null;
+  const hops = r => pathBetween(from, r, lineId).length;
+  const known = refs.filter(r => stationTime(byRef[r]));
+  if (known.length === refs.length) return known.sort((a, b) => stationTime(byRef[a]).t - stationTime(byRef[b]).t)[0];
+  return refs.sort((a, b) => hops(a) - hops(b))[0];
+}
+/* 進車廂時選哪條線：公司站各線中，最近租得起的站最快到（或站數最少）的那條 */
+function bestLineFor(s){
+  let best = null, score = Infinity;
+  for (const p of [...new Set(s.refs.map(prefixOf))].filter(p => LINES[p])){
+    const n = nearestOnLine(p); if (!n) continue;
+    const t = stationTime(byRef[n]), sc = t ? t.t : 1e6 + pathBetween(s.refs.find(r => prefixOf(r) === p), n, p).length;
+    if (sc < score){ score = sc; best = p; }
+  }
+  return best || lineFor(s);
+}
+
+/* 窗外標題：只講通勤，跟著目前這一站（租金與住不租得起交給站卡，不重複） */
+function commuteHeadline(){
+  const head = `在 ${origin.name} 上班，<br>`;
+  if (byRef[here] === origin) return head + `住這裡，走路上班`;
+  const t = stationTime(byRef[here]);
+  return head + (t ? `住這裡，通勤約 <b>${minutes(t.t)}</b> 分鐘` : `住這裡，通勤時間未公開`);
+}
+/* 轉乘指標旁的「坐到最近租得起的站」 */
+function nextButtonHTML(){
+  if (!origin || affordable(origin)) return "";
+  const n = nearestOnLine(line);
+  if (!n) return `<span class="nolit">這條線沒有租得起的站</span>`;   // 不然讀者停在原站不知道下一步
+  return n !== here ? `<button class="nextbtn" data-ref="${n}">坐到 ${byRef[n].name} →</button>` : "";
+}
+/* 車廂站卡：只講「跟公司站附近比」——月租、比公司站便宜多少、一年省多少、租不租得起。
+   區間、需要月薪、樣本細節留在地圖站卡，分鐘數在窗外標題，三處不重複（2026-12-10 審查意見：車廂卡和地圖卡一樣）。 */
+function carTicketHTML(s){
+  const kicker = origin && s === origin ? "公司站" : "NOW ARRIVING";
+  const head = `<button class="close" aria-label="關閉">×</button><div class="top"><span>${kicker}</span><span>${s.refs.join(" · ")}</span></div><h3>${s.name}</h3>`;
+  if (!s.median) return head + `<p class="rent" style="font-size:20px">目前沒有資料</p>`;
+  const ok = affordable(s), warn = s.n_bld < 5 ? ` <span class="warn">樣本偏少</span>` : "";
+  let cmp = "";
+  if (origin && s !== origin && origin.median){
+    const d = origin.median - s.median;
+    cmp = d > 0 ? `<div class="save">比公司站附近<br><span class="nw">每月便宜 <b>${fmt(d)}</b> 元</span><small class="nw">一年省 ${fmt(d*12)} 元</small></div>`
+        : d < 0 ? `<div class="save up">比公司站附近<br><span class="nw">每月貴 <b>${fmt(-d)}</b> 元</span></div>`
+        : `<div class="save">和公司站附近差不多</div>`;
+  } else if (origin && s === origin) cmp = `<div class="save">公司附近的行情，往外坐看看會便宜多少</div>`;
+  return head + `<div class="rent">${fmt(s.median)} <small>元／月</small>${warn}</div>` + cmp
+    + `<div class="verdict" style="color:${ok ? '#b5562c' : '#4c5a7a'}">${ok ? "你的月薪租得起這一站" : `月薪還差 <span class="nw">${fmt(need(s.median) - salary)} 元</span>`}</div>`;
+}
+
+/* 地圖站卡的誘因：先算好「在這站上班，坐多久到哪一站就租得起」，和進車廂後列車開去的站一致。
+   通勤時間只看公司站（與月薪無關），每站算一次快取。 */
+const reachCache = new Map();
+function commutePreview(s){
+  if (!reachCache.has(s)) reachCache.set(s, computeReach(s.refs));
+  const o0 = origin, r0 = reach;
+  origin = s; reach = reachCache.get(s);
+  try {
+    if (affordable(s)) return {self: true};
+    const lid = bestLineFor(s), n = LINES[lid] ? nearestOnLine(lid) : null;
+    if (!n) return {none: true};
+    const t = stationTime(byRef[n]), from = s.refs.find(r => prefixOf(r) === lid);
+    return {name: byRef[n].name, min: t ? minutes(t.t) : null, stops: pathBetween(from, n, lid).length - 1};
+  } finally { origin = o0; reach = r0; }
+}
+function goButtonHTML(s){
+  const p = commutePreview(s);
+  const main = p.self ? "住附近就租得起，上車看看 →"
+    : p.none ? "沿線都還租不起，上車看看 →"
+    : `坐 ${p.min ? `<span class="nw">${p.min} 分鐘</span>` : `<span class="nw">${p.stops} 站</span>`}到<span class="nw">${p.name}</span><span class="nw">就租得起 →</span>`;
+  return `<button class="go" id="goIn"><span>在這站上班？</span><b>${main}</b></button>`;
+}
+
+/* 地圖站卡「在這站上班」→ 設公司站，進車廂，列車往最近租得起的站開 */
+function enterCommute(s){
+  origin = s; reach = computeReach(s.refs);
+  enterCar(s, bestLineFor(s));
+}
+
+/* ===== 捲動與初始化 ===== */
+/* ---------- 捲動：封面 → 鏡頭升高 → 俯瞰舞台 ---------- */
+const ease = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+const clamp01 = t => Math.min(1,Math.max(0,t));
+let mouse = [0,0];
+if (matchMedia("(pointer:fine)").matches && !reduce) addEventListener("pointermove", e => { mouse = [e.clientX/innerWidth-.5, e.clientY/innerHeight-.5]; requestAnimationFrame(onScroll); });
+function v101(){ const [W,H] = size(); const s = coverView().s*3.2; const [x,y] = DATA.taipei101; return {s, tx: W*0.72 - x*PW*s, ty: H*0.45 - y*PH*s}; }
+function lerpView(a,b,t){ const [W,H]=size(); const ca=[(W/2-a.tx)/a.s,(H/2-a.ty)/a.s], cb=[(W/2-b.tx)/b.s,(H/2-b.ty)/b.s];
+  const s=Math.exp(Math.log(a.s)+(Math.log(b.s)-Math.log(a.s))*t); const cx=ca[0]+(cb[0]-ca[0])*t, cy=ca[1]+(cb[1]-ca[1])*t; return {s,tx:W/2-cx*s,ty:H/2-cy*s}; }
+let wasOn = false;
+function onScroll(){
+  const intro = $("intro"); const max = intro.offsetHeight - innerHeight;
+  const p = clamp01(scrollY / (innerHeight*1.4));         // 前 1.4 個畫面高度完成轉場，之後停在舞台
+  const t = ease(clamp01((p-0.08)/0.92));
+  const [mx,my] = mouse;
+  $("coverScene").style.transform = `translate(${-mx*14}px,${-my*8 + t*6}%) scale(${1.1 + t*0.35})`;
+  $("coverScene").style.opacity = 1 - clamp01((t-0.42)/0.2);
+  $("coverNear").style.transform = `translate(${-mx*34}px,${-my*18 + t*75}%) scale(${1.1 + t*0.6})`;
+  $("coverTitle").style.transform = `translateY(${-t*40}vh)`; $("coverTitle").style.opacity = 1 - clamp01(t*2.2);
+  $("hint").style.opacity = .85 * (1 - clamp01(p*6));
+  const sOp = clamp01((t-0.38)/0.2);
+  stage.style.opacity = sOp;
+  if (!userMoved){ view = lerpView(v101(), homeView(), ease(clamp01((t-0.3)/0.7))); render(); }
+  // 在車廂裡往回捲一點不算離開；要捲回轉場一半以前才離開車廂
+  const on = t > 0.97 || (inCar && t > 0.6);
+  if (!on && inCar) exitCar(true);
+  if (on !== wasOn){ wasOn = on; stageOn = on; $("ui").classList.toggle("on", on); vp.classList.toggle("staged", on); if (on && !firstLit){ firstLit = true; applySalary(true); preloadCar(); } }
+}
+let userMoved = false, firstLit = false;
+stage.addEventListener("pointerdown", () => { if (stageOn) userMoved = true; });
+[$("zin"),$("zout"),$("zall")].forEach(b => b.addEventListener("click", () => userMoved = true));
+addEventListener("scroll", () => requestAnimationFrame(onScroll), {passive:true});
+addEventListener("resize", () => { if (!userMoved){ onScroll(); } else { view = clampView(view); render(); } if (inCar){ carLayout(); renderXfers(); } });
+input.value = fmt(salary);
+mapReady = true;
+applySalary(false); st.forEach(s=>s.el.classList.remove("lit")); segLit.forEach(p=>p.setAttribute("stroke-opacity","0")); shownCount = 0; $("count").textContent = "0";
+onScroll();
+
+</script>
+</body>
+</html>
