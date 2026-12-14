@@ -240,16 +240,19 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .strip{position:relative;height:calc(100% - 22px)}
 .strip .rail{position:absolute;left:1.4%;right:1.4%;top:14px;height:3px;border-radius:3px;opacity:.8}
 .sd{position:absolute;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;border:0;background:none;padding:0}
-.sd b{width:14px;height:14px;border-radius:50%;background:#1a1f29;border:2px solid #8a8f9a;transition:background .3s,border-color .3s,box-shadow .3s}
+.sd b{width:14px;height:14px;border-radius:50%;background:#1a1f29;border:2px solid #8a8f9a;transition:background .3s,border-color .3s,box-shadow .3s,transform .15s}
 .sd span{margin-top:5px;writing-mode:vertical-rl;font-size:11.5px;line-height:1.05;letter-spacing:.02em;color:#c9c3b7;white-space:nowrap}
 .sd.lit b{background:#ffd690;border-color:#fff1d0;box-shadow:0 0 10px 3px rgba(255,190,90,.7)}
 .sd.lit span{color:#ffe2ad}
 .sd.nodata b{width:8px;height:8px;margin-top:3px;border:0;background:#6d6a64}
+.sd::before{content:"";position:absolute;left:50%;top:-10px;bottom:0;width:var(--hit,24px);transform:translateX(-50%)}
+@media (hover:hover){.sd:hover b,.sd:focus-visible b{transform:scale(1.3);border-color:#fff}.sd:hover span,.sd:focus-visible span{color:#fff}}
 .sd.here b{outline:2px solid #fff;outline-offset:3px}
 .sd.dest b{outline:2px dashed #ffd690;outline-offset:3px}
 .train-mark{position:absolute;top:2px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.0) 70%);pointer-events:none;transition:none}
 .branch{position:absolute;right:1.4%;bottom:2px;display:flex;align-items:center;gap:6px;font-size:11px;color:#aab0bd}
 .branch .sd{position:static;transform:none;flex-direction:row}
+.branch .sd::before{display:none}
 .branch .sd span{writing-mode:horizontal-tb;margin:0 0 0 4px}
 
 
@@ -340,8 +343,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .commute b{color:#b5562c}
 
 /* 月台轉乘指標 */
-.xfers{position:absolute;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .4s}
-.xfers.off{opacity:0;pointer-events:none}
+.xfers{position:absolute;display:flex;flex-wrap:wrap;gap:8px;transition:opacity .4s;pointer-events:none}
+.xfers > *{pointer-events:auto}
+/* 外框是透明的，手機上會蓋到右側燈條：只有按鈕本身接收點擊 */
+.xfers.off, .xfers.off > *{opacity:0;pointer-events:none}
 .xfer{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:0;border-radius:4px;background:#f4f1ea;color:#1f2a44;font-size:14px;font-weight:700;cursor:pointer;
   box-shadow:0 3px 10px rgba(0,0,0,.35);border-bottom:4px solid var(--c)}
 .xfer i{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
@@ -367,6 +372,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .strip .rail{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto}
   .sd{left:3px!important;top:auto;transform:translateY(-50%);flex-direction:row}
   .sd b{width:11px;height:11px;border-width:2px}
+  .sd::before{left:-3px;right:-3px;top:50%;bottom:auto;width:auto;height:var(--hit,22px);transform:translateY(-50%)}
   .sd span{writing-mode:horizontal-tb;margin:0 0 0 6px;font-size:10.5px}
   .train-mark{left:-4px!important;margin-left:0;margin-top:-13px}
   .branch{position:static;flex-wrap:wrap;margin-top:4px}
@@ -967,7 +973,13 @@ function drawPanel(){
       else { strip.style.height = need + "px"; p.classList.add("scroll"); }
     } else if (strip.clientHeight < need){ strip.style.height = need + "px"; p.classList.add("scroll"); }
   }
+  setHitSize(p.querySelector(".strip"), n, m);
   placeMark(here, true);
+}
+/* 站點的可點範圍：圓點周圍加大到接近站距，不必剛好點在圓點上（2026-12-14 使用者：圓點和站名都要點得到） */
+function setHitSize(strip, n, m){
+  const len = m ? strip.clientHeight : strip.clientWidth, pitch = n > 1 ? len * 0.972 / (n - 1) : 36;
+  strip.style.setProperty("--hit", Math.round(Math.max(14, Math.min(36, pitch - 2))) + "px");
 }
 /* 窗外標題：每行不換行；太寬就縮小字級，避免斷在站名中間 */
 function setHeadline(html){
