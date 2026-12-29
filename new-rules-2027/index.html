@@ -535,7 +535,7 @@ const finish = async (score, sass) => {
   await wait(900);
   const [rank, line] = titleOf(score, sass);
   add(el("div", "result", `<p>家人封你為</p><b>${rank}</b><p>${z(line)}</p><small>答對 ${score} 題，共 ${scored} 題，加碼題不計</small>`));
-  const s = el("button", "", "分享結果");
+  const s = el("button", "", "分享給朋友玩");
   s.type = "button";
   s.addEventListener("click", () => share(`我在家族群組是「${rank}」，元旦新制答對 ${score} 題。換你查證：`, s));
   const more = el("button", "go", "看完整新制");
