@@ -7,7 +7,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .proto{margin:0;height:26px;line-height:26px;text-align:center;font-size:13px;background:var(--red);color:#fff}
 .masthead{height:50px;display:flex;align-items:center;gap:12px;padding:0 16px;max-width:1040px;margin:auto}
 .brand-logo{display:block;width:165px;height:26px;background:url("https://events.ettoday.net/et-topic/images/bg_header.png") no-repeat left center;background-size:auto 26px}
-.masthead-name{border-left:1px solid #9d8a91;padding-left:12px;font-weight:700;white-space:nowrap}
 .stage{background:var(--night)}
 .intro{display:none}
 .phone{height:calc(100dvh - 76px);min-height:480px;display:flex;flex-direction:column;background:var(--wall);overflow:hidden}
@@ -80,7 +79,7 @@ input[type=range]{flex:1;width:100%;height:36px;accent-color:var(--red);margin:0
  @keyframes stamp{from{transform:rotate(-8deg) scale(2.4);opacity:0}}
  @keyframes cell{from{opacity:0}}
 }
-@media (max-width:380px){.brand-logo{width:140px;background-size:auto 22px}.masthead{gap:8px;padding:0 12px}.masthead-name{font-size:14px;padding-left:8px}}
+@media (max-width:380px){.brand-logo{width:140px;background-size:auto 22px}.masthead{gap:8px;padding:0 12px}}
 @media (min-width:900px){
  .stage{display:grid;grid-template-columns:minmax(0,420px) 480px;justify-content:center;gap:72px;padding:28px 32px;height:calc(100dvh - 76px);min-height:560px}
  .intro{display:flex;flex-direction:column;justify-content:center;color:#fff}
