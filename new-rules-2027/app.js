@@ -144,13 +144,27 @@ const ask = async (q, index) => {
   return { point: ok && !q.bonus ? 1 : 0, sass: pick };
 };
 
+// 舊瀏覽器或非 https 環境沒有剪貼簿 API 時的複製方式
+const copyFallback = (text) => {
+  const box = document.createElement("textarea");
+  box.value = text;
+  document.body.append(box);
+  box.select();
+  const ok = document.execCommand("copy");
+  box.remove();
+  return ok;
+};
+const copy = async (text) => {
+  try { await navigator.clipboard.writeText(text); return true; } catch { return copyFallback(text); }
+};
+
+// 先開系統分享；不能分享就複製文字與網址；讀者自己取消則不動作
 const share = async (text, b) => {
-  try {
-    if (navigator.share) await navigator.share({ text, url: location.href });
-    else { await navigator.clipboard.writeText(`${text} ${location.href}`); b.textContent = "已複製"; }
-  } catch (error) {
-    if (error.name !== "AbortError") b.textContent = "無法分享，請直接截圖";
+  const url = location.origin === "null" || location.protocol === "file:" ? "https://bonnews.net/new-rules-2027/" : location.origin + location.pathname;
+  if (navigator.share) {
+    try { await navigator.share({ text, url }); return; } catch (error) { if (error.name === "AbortError") return; }
   }
+  b.textContent = await copy(`${text} ${url}`) ? "已複製，去貼上吧" : "無法複製，請直接截圖";
 };
 
 const titleOf = (score, sass) => {
