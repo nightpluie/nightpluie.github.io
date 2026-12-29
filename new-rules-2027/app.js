@@ -29,15 +29,31 @@ const add = (node, align = "end") => {
   return node;
 };
 
+let members = Object.keys(PEOPLE).length + 1; // 家人加上讀者自己
+const showMembers = () => { $("count").textContent = members; };
+const note = (text) => el("div", "note", text);
+
 const say = async (who, content, isClaim = false) => {
+  if (content.system) {
+    add(note(content.system));
+    members += content.members || 0;
+    showMembers();
+    return wait(1000);
+  }
   const shell = (inner, cls) => el("div", `msg ${cls}`, `${avatar(who)}<span class="who">${PEOPLE[who].name}</span>${inner}`);
   const dots = add(shell('<div class="bubble">•••</div>', "typing"));
   await wait(isClaim ? 900 : 600);
   dots.remove();
   const inner = content.card
     ? '<div class="elder" role="img" aria-label="長輩圖：新年快樂，平安健康就是福，認同請分享"><b><i>新</i><i>年</i><i>快</i><i>樂</i></b><span>平安健康就是福</span><small>認同請分享</small></div>'
-    : `<div class="bubble">${content}</div>`;
-  add(shell(inner, isClaim ? "claim" : ""));
+    : content.voice
+      ? `<div class="bubble voice" role="img" aria-label="語音訊息，長度 ${content.voice}"><i></i><i></i><i></i><i></i><i></i><i></i><span>${content.voice}</span></div>`
+      : `<div class="bubble">${content.text || content}</div>`;
+  const sent = add(shell(inner, isClaim ? "claim" : ""));
+  if (content.recall) {
+    await new Promise((done) => setTimeout(done, fast ? 0 : 1900)); // 一定要停留，讀者才看得到
+    sent.replaceWith(note(content.recall));
+  }
   await wait(450);
 };
 
@@ -62,10 +78,12 @@ const askGuess = (q) => new Promise((done) => {
 });
 
 const judge = (q, reply) => q.type === "pick" ? reply === q.answer : Math.abs(reply - q.answer) <= q.near;
+// 字卡最上面那條：先告訴讀者對錯，再附上讀者的答案
 const verdict = (q, reply) => {
-  if (q.type === "pick") return `你選「${reply}」，${reply === q.answer ? "答對了" : `答案是「${q.answer}」`}。`;
-  const gap = Math.abs(reply - q.answer);
-  return gap === 0 ? `你猜 ${fmt(reply)} ${q.unit}，完全命中。` : `你猜 ${fmt(reply)} ${q.unit}，差 ${fmt(gap)} ${q.unit}。`;
+  if (q.type === "pick") return [reply === q.answer ? "答對了" : "答錯了", `你選「${reply}」`];
+  const gap = Math.abs(reply - q.answer), far = `${fmt(gap)} ${q.unit}`;
+  const text = gap === 0 ? "猜中了" : gap <= q.near ? `很接近，只差 ${far}` : `差了 ${far}`;
+  return [text, `你猜 ${fmt(reply)} ${q.unit}`];
 };
 
 const TOOLS = {
@@ -80,19 +98,15 @@ const TOOLS = {
     show();
     return box;
   },
-  grid: () => {
-    const box = el("div", "grid", Array.from({ length: 598 }, (_, i) => `<i style="animation-delay:${600 + i * 3}ms"></i>`).join(""));
-    box.setAttribute("role", "img");
-    box.setAttribute("aria-label", "598 個方格，每格代表一件處分");
-    return box;
-  },
 };
 
 const link = ([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 const reveal = (q, reply) => {
-  const stamp = q.type === "pick" && !q.bonus ? `<span class="stamp">${q.answer}${q.why ? `<small>${q.why}</small>` : ""}</span>` : "";
-  const card = el("article", "reveal", `<p class="quote">${PEOPLE[q.who].name}說：「${q.claim}」</p>${stamp}<p class="big">${q.big}</p><p class="yours">${verdict(q, reply)}</p><p class="truth">${q.truth.replaceAll("|", "<wbr>")}</p><p class="body">${q.body}</p>`);
+  const ok = judge(q, reply), [result, yours] = verdict(q, reply);
+  const card = el("article", "reveal", `<p class="verdict ${ok ? "ok" : "miss"}"><b>${ok ? "○" : "✕"} ${result}</b><span>${yours}</span></p><p class="to">${q.to}，</p><p class="big">${q.big}</p><p class="truth">${q.truth.replaceAll("|", "<wbr>")}</p><p class="body">${q.body}</p>`);
   if (q.tool) card.append(TOOLS[q.tool]());
+  // 原話與印章綁在一起，單獨截圖也看得出真假；猜數字題沒有傳言，不放
+  if (q.type === "pick") card.append(el("div", "quote", `<p>${PEOPLE[q.who].name}說：「${q.claim}」</p><span class="stamp">${q.answer}${q.why ? `<small>${q.why}</small>` : ""}</span>`));
   card.append(el("p", "links", `${q.extra ? link(q.extra) : ""}${link([`來源：${q.source[0]}`, q.source[1]])}`));
   add(card, "start");
 };
@@ -139,10 +153,17 @@ const share = async (text, b) => {
   }
 };
 
-const finish = (score, sass) => {
-  const [, rank, line] = RANKS.find(([min]) => score >= min);
-  const [, temper] = TEMPERS.find(([min]) => sass >= min);
-  add(el("div", "result", `<p>答對 ${score} 題，共 ${scored} 題。家人封你為</p><b>${rank}</b><p>${line}</p><p>${temper}</p>`));
+const titleOf = (score, sass) => {
+  const tone = TITLES.find((row) => sass >= row.minSass);
+  return score >= SHARP_SCORE ? tone.sharp : tone.loose;
+};
+
+const finish = async (score, sass) => {
+  setTray(el("span", "wait", "家人正在輸入，點對話可加快"));
+  for (const [who, content] of ENDING) await say(who, content);
+  await wait(900);
+  const [rank, line] = titleOf(score, sass);
+  add(el("div", "result", `<p>家人封你為</p><b>${rank}</b><p>${line}</p><small>答對 ${score} 題，共 ${scored} 題</small>`));
   const s = el("button", "", "分享結果");
   s.type = "button";
   s.addEventListener("click", () => share(`我在家族群組是「${rank}」，元旦新制答對 ${score} 題。換你查證：`, s));
@@ -161,12 +182,12 @@ const renderBoard = () => {
 
 const run = async () => {
   $("members").innerHTML = Object.keys(PEOPLE).map((k) => `<li title="${PEOPLE[k].name}">${avatar(k)}</li>`).join("");
-  $("count").textContent = Object.keys(PEOPLE).length + 1; // 家人加上讀者自己
+  showMembers();
   renderBoard();
   chat.addEventListener("click", () => skipWait && skipWait());
   const results = [];
   for (const [i, q] of QUESTIONS.entries()) results.push(await ask(q, i));
   const total = (key) => results.reduce((sum, r) => sum + r[key], 0);
-  finish(total("point"), total("sass"));
+  await finish(total("point"), total("sass"));
 };
 run();
